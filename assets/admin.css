@@ -1,60 +1,316 @@
-.wnrcg-admin-wrap .description {
-	max-width: 48rem;
+/* Download Gate admin – clean card layout in the spirit of FormGlut. */
+
+.wnrcg-admin-wrap {
+	--wnrcg-accent: #2563eb;
+	--wnrcg-text: #1e293b;
+	--wnrcg-muted: #64748b;
+	--wnrcg-border: #e2e8f0;
+	--wnrcg-bg: #f8fafc;
+	max-width: 1200px;
+	color: var(--wnrcg-text);
+}
+
+.wnrcg-topbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1.5rem;
+	margin: 0.75rem 0 1.25rem;
+	padding: 0 1.25rem;
+	border: 1px solid var(--wnrcg-border);
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.wnrcg-topbar__brand {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.9rem 0;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.wnrcg-topbar__brand .dashicons {
+	color: var(--wnrcg-accent);
+}
+
+.wnrcg-topbar__version {
+	padding: 0.1rem 0.45rem;
+	border-radius: 999px;
+	background: var(--wnrcg-bg);
+	color: var(--wnrcg-muted);
+	font-size: 11px;
+	font-weight: 500;
+}
+
+.wnrcg-topbar__nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+}
+
+.wnrcg-topbar__nav a {
+	display: block;
+	padding: 1rem 0.75rem 0.85rem;
+	border-bottom: 3px solid transparent;
+	color: var(--wnrcg-muted);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.wnrcg-topbar__nav a:hover,
+.wnrcg-topbar__nav a:focus {
+	color: var(--wnrcg-text);
+	box-shadow: none;
+}
+
+.wnrcg-topbar__nav a.is-active {
+	border-bottom-color: var(--wnrcg-accent);
+	color: var(--wnrcg-accent);
+}
+
+.wnrcg-page-title {
+	margin: 0 0 1rem !important;
+	font-size: 22px !important;
+	font-weight: 600 !important;
+}
+
+.wnrcg-panel {
+	margin: 0 0 1.25rem;
+	padding: 1.25rem 1.5rem;
+	border: 1px solid var(--wnrcg-border);
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.wnrcg-panel > h2 {
+	margin: 0 0 0.75rem;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--wnrcg-border);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.wnrcg-panel .form-table th {
+	width: 220px;
+	font-weight: 500;
 }
 
 .wnrcg-admin-cards {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 	gap: 1rem;
-	margin: 1.5rem 0 2rem;
+	margin: 0 0 1.25rem;
 }
 
 .wnrcg-admin-card {
-	flex: 1 1 12rem;
-	max-width: 16rem;
-	padding: 1.25rem 1.5rem;
-	border: 1px solid #c3c4c7;
-	border-radius: 4px;
+	padding: 1.1rem 1.25rem;
+	border: 1px solid var(--wnrcg-border);
+	border-radius: 10px;
 	background: #fff;
-	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
-}
-
-.wnrcg-admin-card h2 {
-	margin: 0.25rem 0;
-	font-size: 2rem;
-	line-height: 1.2;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 .wnrcg-admin-card p {
-	margin: 0.35rem 0;
+	margin: 0.25rem 0;
+}
+
+.wnrcg-admin-card__label {
+	color: var(--wnrcg-muted);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.wnrcg-admin-card__value {
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.wnrcg-admin-card__value--small {
+	font-size: 18px;
 }
 
 .wnrcg-admin-steps {
-	max-width: 40rem;
-	list-style: decimal;
+	max-width: 52rem;
 	padding-left: 1.25rem;
+	list-style: decimal;
+}
+
+.wnrcg-admin-steps li {
+	margin-bottom: 0.5rem;
+}
+
+.wnrcg-admin-wrap .description,
+.wnrcg-muted {
+	color: var(--wnrcg-muted);
 }
 
 .wnrcg-admin-table {
-	margin-top: 1rem;
+	border-color: var(--wnrcg-border);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.wnrcg-admin-table th {
+	font-weight: 600;
+}
+
+.wnrcg-admin-table th a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.wnrcg-admin-table .num {
+	text-align: right;
 }
 
 .wnrcg-admin-badge {
 	display: inline-block;
-	padding: 0.15rem 0.5rem;
-	border-radius: 3px;
-	background: #2271b1;
-	color: #fff;
+	padding: 0.1rem 0.55rem;
+	border-radius: 999px;
+	background: #dbeafe;
+	color: #1e40af;
 	font-size: 12px;
-	font-weight: 600;
+	font-weight: 500;
+}
+
+.wnrcg-admin-badge--yes {
+	background: #dcfce7;
+	color: #166534;
 }
 
 .wnrcg-admin-badge--muted {
-	background: #dcdcde;
-	color: #50575e;
+	background: #f1f5f9;
+	color: #475569;
+}
+
+.wnrcg-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	margin-bottom: 0.75rem;
+}
+
+.wnrcg-filters input[type="search"] {
+	min-width: 260px;
+}
+
+.wnrcg-filters__export {
+	margin-left: auto !important;
+}
+
+.wnrcg-detail-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 1.25rem;
+}
+
+.wnrcg-kv {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.wnrcg-kv th,
+.wnrcg-kv td {
+	padding: 0.5rem 0;
+	border-bottom: 1px solid var(--wnrcg-border);
+	text-align: left;
+	vertical-align: top;
+}
+
+.wnrcg-kv th {
+	width: 45%;
+	color: var(--wnrcg-muted);
+	font-weight: 500;
+}
+
+.wnrcg-button-danger.button-primary {
+	border-color: #b91c1c;
+	background: #b91c1c;
+}
+
+.wnrcg-button-danger.button-primary:hover,
+.wnrcg-button-danger.button-primary:focus {
+	border-color: #991b1b;
+	background: #991b1b;
+}
+
+.wnrcg-fields-table input.regular-text {
+	width: 100%;
 }
 
 .wnrcg-editor-panel__link {
 	margin-top: 0.5rem;
 	font-size: 12px;
+}
+
+.wnrcg-help-jump {
+	margin: 0 0 1rem;
+}
+
+.wnrcg-help .wnrcg-panel p,
+.wnrcg-help .wnrcg-panel li {
+	max-width: 52rem;
+	line-height: 1.55;
+}
+
+.wnrcg-help .wnrcg-panel h3 {
+	margin: 1.1rem 0 0.4rem;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.wnrcg-help .wnrcg-panel ul,
+.wnrcg-help .wnrcg-panel ol {
+	margin: 0 0 0.75rem 1.25rem;
+}
+
+.wnrcg-help .wnrcg-panel li {
+	margin: 0 0 0.4rem;
+}
+
+.wnrcg-help code {
+	font-size: 12px;
+}
+
+.wnrcg-help__toc-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 1.1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wnrcg-help__toc-list li {
+	margin: 0;
+}
+
+.wnrcg-help__table {
+	margin-top: 0.5rem;
+}
+
+.wnrcg-help__table td,
+.wnrcg-help__table th {
+	padding: 0.55rem 0.7rem;
+	vertical-align: top;
+}
+
+.wnrcg-help__table td:first-child {
+	width: 32%;
+	white-space: nowrap;
+}
+
+@media (max-width: 782px) {
+	.wnrcg-help__table td:first-child {
+		white-space: normal;
+		width: auto;
+	}
 }

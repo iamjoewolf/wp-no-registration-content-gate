@@ -28,7 +28,14 @@ class WNRCG_Fields {
 	public const STORAGE_USER_EMAIL   = 'user_email';
 	public const STORAGE_DISPLAY_NAME = 'display_name';
 	public const STORAGE_COMMS_OPT_IN = 'comms_opt_in';
-	public const STORAGE_META           = 'meta';
+	public const STORAGE_VOCATION     = 'vocation';
+	public const STORAGE_INTENDED_USE = 'intended_use';
+	public const STORAGE_META         = 'meta';
+
+	/**
+	 * Schema version of the default field set (bump to append new core fields on upgrade).
+	 */
+	public const SCHEMA_VERSION = 2;
 
 	/**
 	 * Core field definition shape.
@@ -76,7 +83,7 @@ class WNRCG_Fields {
 				'type'           => self::TYPE_EMAIL,
 				'label'          => __( 'Email address', 'wp-no-registration-content-gate' ),
 				'required'       => true,
-				'help'           => __( 'Used only to unlock access and remember you without needing a password. We do not use your email for anything else unless you opt in below.', 'wp-no-registration-content-gate' ),
+				'help'           => '',
 				'options'        => array(),
 				'storage'        => self::STORAGE_USER_EMAIL,
 				'locked'         => true,
@@ -85,9 +92,35 @@ class WNRCG_Fields {
 				'sort_order'     => 20,
 			),
 			array(
+				'id'             => 'vocation',
+				'type'           => self::TYPE_TEXT,
+				'label'          => __( 'Vocation / role', 'wp-no-registration-content-gate' ),
+				'required'       => false,
+				'help'           => '',
+				'options'        => array(),
+				'storage'        => self::STORAGE_VOCATION,
+				'locked'         => true,
+				'show_in_users'  => true,
+				'show_in_export' => true,
+				'sort_order'     => 30,
+			),
+			array(
+				'id'             => 'intended_use',
+				'type'           => self::TYPE_TEXTAREA,
+				'label'          => __( 'What will you use this for?', 'wp-no-registration-content-gate' ),
+				'required'       => false,
+				'help'           => '',
+				'options'        => array(),
+				'storage'        => self::STORAGE_INTENDED_USE,
+				'locked'         => true,
+				'show_in_users'  => false,
+				'show_in_export' => true,
+				'sort_order'     => 40,
+			),
+			array(
 				'id'             => 'comms_opt_in',
 				'type'           => self::TYPE_CHECKBOX,
-				'label'          => __( 'Keep me updated with occasional news and updates.', 'wp-no-registration-content-gate' ),
+				'label'          => __( 'I’m happy to be contacted from time to time', 'wp-no-registration-content-gate' ),
 				'required'       => false,
 				'help'           => '',
 				'options'        => array(),
@@ -105,8 +138,22 @@ class WNRCG_Fields {
 	 */
 	public static function maybe_seed(): void {
 		$current = get_option( self::OPTION_KEY, null );
-		if ( $current === null || $current === false || $current === array() ) {
+		if ( $current === null || $current === false || $current === array() || ! is_array( $current ) ) {
 			update_option( self::OPTION_KEY, self::default_fields(), false );
+			update_option( 'wnrcg_fields_schema', self::SCHEMA_VERSION, false );
+			return;
+		}
+
+		// Upgrade from 1.x: append any core fields that are missing (e.g. vocation, intended_use).
+		if ( (int) get_option( 'wnrcg_fields_schema', 1 ) < self::SCHEMA_VERSION ) {
+			$ids = array_map( static fn( $f ) => is_array( $f ) ? (string) ( $f['id'] ?? '' ) : '', $current );
+			foreach ( self::default_fields() as $default ) {
+				if ( ! in_array( $default['id'], $ids, true ) ) {
+					$current[] = $default;
+				}
+			}
+			update_option( self::OPTION_KEY, $current, false );
+			update_option( 'wnrcg_fields_schema', self::SCHEMA_VERSION, false );
 		}
 	}
 
@@ -114,7 +161,11 @@ class WNRCG_Fields {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function all(): array {
-		self::maybe_seed();
+		static $seeded = false;
+		if ( ! $seeded ) {
+			self::maybe_seed();
+			$seeded = true;
+		}
 		$fields = get_option( self::OPTION_KEY, array() );
 		if ( ! is_array( $fields ) ) {
 			return self::default_fields();
@@ -152,7 +203,7 @@ class WNRCG_Fields {
 	 * usermeta key for storage=meta fields.
 	 */
 	public static function meta_key( string $field_id ): string {
-		return 'wnrcg_' . sanitize_key( $field_id );
+		return 'wnrcg_field_' . sanitize_key( $field_id );
 	}
 
 	/**
@@ -160,23 +211,25 @@ class WNRCG_Fields {
 	 *
 	 * @return array<string, mixed>
 	 */
-	public static function parse_submission(): array {
+	public static function parse_submission( ?array $source = null ): array {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by the REST handler.
+		$source = $source ?? $_POST;
 		$parsed = array();
 		foreach ( self::all() as $field ) {
 			$id   = (string) $field['id'];
 			$name = self::input_name( $id );
 
 			if ( $field['type'] === self::TYPE_CHECKBOX ) {
-				$parsed[ $id ] = isset( $_POST[ $name ] );
+				$parsed[ $id ] = ! empty( $source[ $name ] );
 				continue;
 			}
 
-			if ( ! isset( $_POST[ $name ] ) ) {
+			if ( ! isset( $source[ $name ] ) || ! is_scalar( $source[ $name ] ) ) {
 				$parsed[ $id ] = '';
 				continue;
 			}
 
-			$raw = wp_unslash( (string) $_POST[ $name ] );
+			$raw = mb_substr( wp_unslash( (string) $source[ $name ] ), 0, 2000 );
 			if ( $field['type'] === self::TYPE_TEXTAREA ) {
 				$parsed[ $id ] = sanitize_textarea_field( $raw );
 			} elseif ( $field['type'] === self::TYPE_EMAIL ) {
@@ -220,13 +273,14 @@ class WNRCG_Fields {
 			if ( $field['type'] === self::TYPE_SELECT && $value !== '' && ! empty( $field['options'] ) ) {
 				$allowed = array_map( 'strval', (array) $field['options'] );
 				if ( ! in_array( (string) $value, $allowed, true ) ) {
+					/* translators: %s: field label */
 					$errors[] = sprintf( __( 'Please choose a valid option for: %s', 'wp-no-registration-content-gate' ), $label );
 				}
 			}
 		}
 
 		$email_field = self::get_field_by_storage( self::STORAGE_USER_EMAIL );
-		if ( $email_field ) {
+		if ( $email_field && ! $errors ) {
 			$eid = (string) $email_field['id'];
 			if ( ( $values[ $eid ] ?? '' ) === '' || ! is_email( (string) ( $values[ $eid ] ?? '' ) ) ) {
 				$errors[] = __( 'A valid email address is required.', 'wp-no-registration-content-gate' );
@@ -256,8 +310,8 @@ class WNRCG_Fields {
 			array_filter(
 				self::all(),
 				static function ( array $field ): bool {
-					return ! empty( $field['show_in_users'] ) && (string) $field['storage'] === self::STORAGE_META
-						|| (string) $field['storage'] === self::STORAGE_COMMS_OPT_IN;
+					return ! empty( $field['show_in_users'] )
+						&& ! in_array( (string) $field['storage'], array( self::STORAGE_USER_EMAIL, self::STORAGE_DISPLAY_NAME ), true );
 				}
 			)
 		);
@@ -295,8 +349,16 @@ class WNRCG_Fields {
 				$user = get_user_by( 'id', $user_id );
 				return $user ? (string) $user->display_name : '';
 			case self::STORAGE_COMMS_OPT_IN:
-				$opt = (string) get_user_meta( $user_id, 'wnrcg_comms_opt_in', true );
-				return $opt === 'yes' ? __( 'Yes', 'wp-no-registration-content-gate' ) : __( 'No', 'wp-no-registration-content-gate' );
+				return get_user_meta( $user_id, 'wnrcg_consent', true ) ? __( 'Yes', 'wp-no-registration-content-gate' ) : __( 'No', 'wp-no-registration-content-gate' );
+			case self::STORAGE_VOCATION:
+				return (string) get_user_meta( $user_id, 'wnrcg_vocation', true );
+			case self::STORAGE_INTENDED_USE:
+				$uses = get_user_meta( $user_id, 'wnrcg_intended_uses', true );
+				if ( is_array( $uses ) && $uses ) {
+					$last = end( $uses );
+					return is_array( $last ) ? (string) ( $last['value'] ?? '' ) : '';
+				}
+				return '';
 			case self::STORAGE_META:
 			default:
 				return (string) get_user_meta( $user_id, self::meta_key( $id ), true );
@@ -349,10 +411,22 @@ class WNRCG_Fields {
 			$field['show_in_export'] = ! empty( $field['show_in_export'] );
 			$field['sort_order']     = (int) $field['sort_order'];
 
-			$allowed_storage = array( self::STORAGE_META, self::STORAGE_DISPLAY_NAME, self::STORAGE_COMMS_OPT_IN );
+			$allowed_storage = array( self::STORAGE_META );
 			if ( ! empty( $locked[ $field['id'] ] ) ) {
-				$field = wp_parse_args( $field, $locked[ $field['id'] ] );
-				$field['locked'] = true;
+				$core             = $locked[ $field['id'] ];
+				$field['type']    = (string) $core['type'];
+				$field['storage'] = (string) $core['storage'];
+				$field['locked']  = true;
+				if ( $field['label'] === '' ) {
+					$field['label'] = (string) $core['label'];
+				}
+				// Name and email are always required; consent is never required (must stay optional).
+				if ( in_array( $field['storage'], array( self::STORAGE_USER_EMAIL, self::STORAGE_DISPLAY_NAME ), true ) ) {
+					$field['required'] = true;
+				}
+				if ( $field['storage'] === self::STORAGE_COMMS_OPT_IN ) {
+					$field['required'] = false;
+				}
 			} else {
 				$field['storage'] = in_array( (string) $field['storage'], $allowed_storage, true )
 					? (string) $field['storage']

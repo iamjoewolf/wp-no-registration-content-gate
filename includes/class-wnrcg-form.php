@@ -1,6 +1,6 @@
 <?php
 /**
- * Unlock form markup.
+ * Form markup shared by the modal, the separate form page and page/section gates.
  *
  * @package WNRCG
  */
@@ -17,254 +17,184 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WNRCG_Form {
 
 	/**
-	 * Honeypot input name (must remain empty).
+	 * Instance counter so IDs stay unique if the form appears more than once.
 	 */
-	public const HONEYPOT_NAME = 'wnrcg_hp';
+	private static int $instance = 0;
 
 	/**
-	 * @var array<string, bool>
+	 * Render the form.
+	 *
+	 * @param array<string, mixed> $args {
+	 *     @type string $context    modal|page.
+	 *     @type int    $post_id    Gated post ID (page/section gates), 0 for downloads.
+	 *     @type string $file_url   Download URL (page mode).
+	 *     @type string $return_url Where to send the visitor afterwards (page mode).
+	 * }
 	 */
-	private static $form_shown = array();
+	public static function render( array $args = array() ): string {
+		$args = wp_parse_args(
+			$args,
+			array(
+				'context'    => 'modal',
+				'post_id'    => 0,
+				'file_url'   => '',
+				'return_url' => '',
+				'uid'        => '',
+			)
+		);
 
-	/**
-	 * @param int         $post_id    Post ID.
-	 * @param string      $context    entire|block|shortcode.
-	 * @param string|null $gate_scope Scope slug when using scoped unlock mode.
-	 */
-	public static function render_for_context( int $post_id, string $context = 'entire', ?string $gate_scope = null ): string {
-		$scope = $gate_scope ?? ( $context === 'entire' ? WNRCG_Scopes::scope_for_post( $post_id ) : WNRCG_Scopes::default_scope() );
-		$scope = WNRCG_Scopes::sanitize_scope( $scope );
-		$key   = WNRCG_Scopes::form_instance_key( $post_id, $scope );
-
-		if ( ! isset( self::$form_shown[ $key ] ) ) {
-			self::$form_shown[ $key ] = true;
-			return self::render( $post_id, $scope );
-		}
-
-		if ( $context === 'block' || $context === 'shortcode' ) {
-			return '<p class="wnrcg-gated-section-placeholder">' . esc_html__(
-				'Complete the unlock form above to view this section.',
-				'wp-no-registration-content-gate'
-			) . '</p>';
-		}
-
-		return '';
-	}
-
-	/**
-	 * @param int    $post_id Post ID.
-	 * @param string $scope   Gate scope for this form.
-	 */
-	public static function render( int $post_id, string $scope = '' ): string {
-		if ( $scope === '' ) {
-			$scope = WNRCG_Scopes::scope_for_post( $post_id );
-		}
-		$scope = WNRCG_Scopes::sanitize_scope( $scope );
-
-		$flash  = self::consume_flash( $post_id, $scope );
-		$errors = $flash['errors'];
-		$values = $flash['values'];
-		$has_errors = ! empty( $errors );
-
-		$privacy_url = (string) WNRCG_Settings::get( 'privacy_policy_url', '' );
+		++self::$instance;
+		$uid      = $args['uid'] !== '' ? sanitize_html_class( (string) $args['uid'] ) : 'wnrcg-' . self::$instance;
+		$settings = WNRCG_Settings::all();
 
 		ob_start();
 		?>
-		<div class="wnrcg-gate" id="wnrcg-gate">
-			<h2 class="wnrcg-gate__title"><?php echo esc_html( (string) WNRCG_Settings::get( 'form_title', __( 'Unlock content', 'wp-no-registration-content-gate' ) ) ); ?></h2>
-			<?php if ( $has_errors ) : ?>
-				<div class="wnrcg-gate__errors" id="wnrcg-gate-errors" role="alert" aria-live="polite">
-					<ul>
-						<?php foreach ( $errors as $message ) : ?>
-							<li><?php echo esc_html( $message ); ?></li>
-						<?php endforeach; ?>
-					</ul>
+		<form class="wnrcg-form" id="<?php echo esc_attr( $uid ); ?>-form" novalidate
+			data-context="<?php echo esc_attr( (string) $args['context'] ); ?>"
+			data-post-id="<?php echo esc_attr( (string) absint( $args['post_id'] ) ); ?>"
+			data-file-url="<?php echo esc_url( (string) $args['file_url'] ); ?>"
+			data-return-url="<?php echo esc_url( (string) $args['return_url'] ); ?>">
+			<h2 class="wnrcg-form__title" id="<?php echo esc_attr( $uid ); ?>-title"><?php echo esc_html( (string) $settings['form_title'] ); ?></h2>
+
+			<?php if ( trim( (string) $settings['intro_text'] ) !== '' ) : ?>
+				<div class="wnrcg-form__intro" id="<?php echo esc_attr( $uid ); ?>-intro">
+					<?php if ( trim( (string) $settings['intro_title'] ) !== '' ) : ?>
+						<p class="wnrcg-form__intro-title"><strong><?php echo esc_html( (string) $settings['intro_title'] ); ?></strong></p>
+					<?php endif; ?>
+					<?php echo wp_kses_post( wpautop( (string) $settings['intro_text'] ) ); ?>
 				</div>
 			<?php endif; ?>
-			<form
-				class="wnrcg-gate__form"
-				method="post"
-				action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
-				novalidate
-				<?php echo $has_errors ? ' aria-describedby="wnrcg-gate-errors"' : ''; ?>
-			>
-				<?php wp_nonce_field( 'wnrcg_unlock', 'wnrcg_unlock_nonce' ); ?>
-				<input type="hidden" name="action" value="wnrcg_unlock" />
-				<input type="hidden" name="wnrcg_post_id" value="<?php echo esc_attr( (string) $post_id ); ?>" />
-				<input type="hidden" name="wnrcg_redirect_to" value="<?php echo esc_url( get_permalink( $post_id ) ); ?>" />
-				<input type="hidden" name="wnrcg_gate_scope" value="<?php echo esc_attr( $scope ); ?>" />
 
+			<div class="wnrcg-form__errors" role="alert" aria-live="assertive" hidden></div>
+
+			<?php foreach ( WNRCG_Fields::all() as $field ) : ?>
+				<?php self::render_field( $field, $uid ); ?>
+			<?php endforeach; ?>
+
+			<?php if ( WNRCG_Settings::get( 'honeypot', true ) ) : ?>
 				<div class="wnrcg-hp" aria-hidden="true">
-					<label for="wnrcg_hp_field"><?php esc_html_e( 'Website', 'wp-no-registration-content-gate' ); ?></label>
-					<input type="text" name="<?php echo esc_attr( self::HONEYPOT_NAME ); ?>" id="wnrcg_hp_field" value="" tabindex="-1" autocomplete="off" />
+					<label for="<?php echo esc_attr( $uid ); ?>-hp"><?php esc_html_e( 'Leave this field empty', 'wp-no-registration-content-gate' ); ?></label>
+					<input type="text" id="<?php echo esc_attr( $uid ); ?>-hp" name="<?php echo esc_attr( WNRCG_Spam::HONEYPOT_FIELD ); ?>" value="" tabindex="-1" autocomplete="off" />
 				</div>
+			<?php endif; ?>
 
-				<?php foreach ( WNRCG_Fields::all() as $field ) : ?>
-					<?php self::render_field( $field, $values, $has_errors ); ?>
-				<?php endforeach; ?>
+			<?php if ( WNRCG_Settings::turnstile_enabled() ) : ?>
+				<div class="wnrcg-turnstile" data-sitekey="<?php echo esc_attr( (string) $settings['turnstile_site_key'] ); ?>"></div>
+			<?php endif; ?>
 
-				<p class="wnrcg-gate__submit">
-					<button type="submit" class="wnrcg-button">
-						<?php echo esc_html( (string) WNRCG_Settings::get( 'submit_label', __( 'Unlock', 'wp-no-registration-content-gate' ) ) ); ?>
-					</button>
-				</p>
-				<?php if ( $privacy_url !== '' ) : ?>
-					<p class="wnrcg-gate__privacy">
-						<a href="<?php echo esc_url( $privacy_url ); ?>"><?php esc_html_e( 'Privacy policy', 'wp-no-registration-content-gate' ); ?></a>
-					</p>
-				<?php endif; ?>
-			</form>
-		</div>
+			<p class="wnrcg-form__submit">
+				<button type="submit" class="wnrcg-button"><?php echo esc_html( (string) $settings['submit_label'] ); ?></button>
+			</p>
+			<p class="wnrcg-form__status" role="status" aria-live="polite"></p>
+		</form>
 		<?php
 		return (string) ob_get_clean();
 	}
 
 	/**
-	 * @param array<string, mixed> $field     Field config.
-	 * @param array<string, mixed> $values    Prior values.
-	 * @param bool                 $has_errors Whether the form has validation errors.
+	 * @param array<string, mixed> $field Field config.
+	 * @param string               $uid   Instance prefix.
 	 */
-	private static function render_field( array $field, array $values, bool $has_errors ): void {
+	private static function render_field( array $field, string $uid ): void {
 		$id       = (string) $field['id'];
 		$label    = (string) $field['label'];
-		$required = ! empty( $field['required'] );
+		$required = ! empty( $field['required'] ) && $field['type'] !== WNRCG_Fields::TYPE_CHECKBOX;
 		$help     = (string) $field['help'];
 		$type     = (string) $field['type'];
 		$name     = WNRCG_Fields::input_name( $id );
-		$value    = $values[ $id ] ?? '';
-		$checked  = ! empty( $value );
-		$help_id  = $help !== '' ? $name . '-help' : '';
-		$invalid  = $has_errors && $required && $type !== WNRCG_Fields::TYPE_CHECKBOX
-			&& ( $value === '' || $value === null );
+		$dom_id   = $uid . '-' . $id;
+		$help_id  = $dom_id . '-help';
+		$describe = $help !== '' ? ' aria-describedby="' . esc_attr( $help_id ) . '"' : '';
 
 		if ( $type === WNRCG_Fields::TYPE_CHECKBOX ) {
 			?>
-			<p class="wnrcg-gate__field wnrcg-gate__field--checkbox">
-				<label for="<?php echo esc_attr( $name ); ?>">
-					<input type="checkbox" name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?> />
-					<?php echo esc_html( $label ); ?>
-				</label>
+			<p class="wnrcg-form__field wnrcg-form__field--checkbox">
+				<input type="checkbox" name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $dom_id ); ?>" value="1"<?php echo $describe; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> />
+				<label for="<?php echo esc_attr( $dom_id ); ?>"><?php echo esc_html( $label ); ?></label>
 				<?php if ( $help !== '' ) : ?>
-					<span class="wnrcg-gate__help" id="<?php echo esc_attr( $help_id ); ?>"><?php echo esc_html( $help ); ?></span>
+					<span class="wnrcg-form__help" id="<?php echo esc_attr( $help_id ); ?>"><?php echo esc_html( $help ); ?></span>
 				<?php endif; ?>
 			</p>
 			<?php
 			return;
 		}
 
-		$describedby = trim( ( $has_errors ? 'wnrcg-gate-errors ' : '' ) . $help_id );
-
+		$req_attr = $required ? ' required aria-required="true"' : '';
 		?>
-		<p class="wnrcg-gate__field">
-			<label for="<?php echo esc_attr( $name ); ?>">
+		<p class="wnrcg-form__field" data-field="<?php echo esc_attr( $id ); ?>">
+			<label for="<?php echo esc_attr( $dom_id ); ?>">
 				<?php echo esc_html( $label ); ?>
 				<?php if ( $required ) : ?>
-					<span class="wnrcg-required">*</span>
+					<span class="wnrcg-required" aria-hidden="true">*</span>
+					<span class="screen-reader-text"><?php esc_html_e( '(required)', 'wp-no-registration-content-gate' ); ?></span>
 				<?php endif; ?>
 			</label>
 			<?php
-			$aria = '';
-			if ( $invalid ) {
-				$aria .= ' aria-invalid="true"';
-			}
-			if ( $describedby !== '' ) {
-				$aria .= ' aria-describedby="' . esc_attr( trim( $describedby ) ) . '"';
-			}
-
 			if ( $type === WNRCG_Fields::TYPE_TEXTAREA ) {
-				?>
-				<textarea name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $name ); ?>" class="wnrcg-textarea" rows="4" <?php echo $required ? 'required' : ''; ?><?php echo $aria; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_textarea( (string) $value ); ?></textarea>
-				<?php
+				printf(
+					'<textarea name="%1$s" id="%2$s" class="wnrcg-textarea" rows="3" maxlength="2000"%3$s%4$s></textarea>',
+					esc_attr( $name ),
+					esc_attr( $dom_id ),
+					$req_attr, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					$describe // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				);
 			} elseif ( $type === WNRCG_Fields::TYPE_SELECT ) {
-				?>
-				<select name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $name ); ?>" class="wnrcg-input" <?php echo $required ? 'required' : ''; ?><?php echo $aria; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-					<option value=""></option>
-					<?php foreach ( (array) $field['options'] as $option ) : ?>
-						<option value="<?php echo esc_attr( (string) $option ); ?>" <?php selected( (string) $value, (string) $option ); ?>><?php echo esc_html( (string) $option ); ?></option>
-					<?php endforeach; ?>
-				</select>
-				<?php
+				printf(
+					'<select name="%1$s" id="%2$s" class="wnrcg-input"%3$s%4$s><option value=""></option>',
+					esc_attr( $name ),
+					esc_attr( $dom_id ),
+					$req_attr, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					$describe // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				);
+				foreach ( (array) $field['options'] as $option ) {
+					printf( '<option value="%1$s">%2$s</option>', esc_attr( (string) $option ), esc_html( (string) $option ) );
+				}
+				echo '</select>';
 			} else {
 				$input_type   = $type === WNRCG_Fields::TYPE_EMAIL ? 'email' : 'text';
-				$autocomplete = $type === WNRCG_Fields::TYPE_EMAIL ? 'email' : ( $id === 'name' ? 'name' : 'off' );
-				?>
-				<input
-					type="<?php echo esc_attr( $input_type ); ?>"
-					name="<?php echo esc_attr( $name ); ?>"
-					id="<?php echo esc_attr( $name ); ?>"
-					class="wnrcg-input"
-					value="<?php echo esc_attr( (string) $value ); ?>"
-					<?php echo $required ? 'required' : ''; ?>
-					autocomplete="<?php echo esc_attr( $autocomplete ); ?>"
-					<?php echo $aria; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				/>
-				<?php
+				$autocomplete = $type === WNRCG_Fields::TYPE_EMAIL ? 'email' : ( $id === 'name' ? 'name' : ( $id === 'vocation' ? 'organization-title' : 'off' ) );
+				printf(
+					'<input type="%1$s" name="%2$s" id="%3$s" class="wnrcg-input" maxlength="200" autocomplete="%4$s"%5$s%6$s />',
+					esc_attr( $input_type ),
+					esc_attr( $name ),
+					esc_attr( $dom_id ),
+					esc_attr( $autocomplete ),
+					$req_attr, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					$describe // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				);
 			}
 			if ( $help !== '' ) {
-				echo '<span class="wnrcg-gate__help" id="' . esc_attr( $help_id ) . '">' . esc_html( $help ) . '</span>';
+				echo '<span class="wnrcg-form__help" id="' . esc_attr( $help_id ) . '">' . esc_html( $help ) . '</span>';
 			}
 			?>
 		</p>
 		<?php
 	}
 
-	public static function flash_key( int $post_id, string $scope = '' ): string {
-		$scope = WNRCG_Scopes::sanitize_scope( $scope !== '' ? $scope : WNRCG_Scopes::scope_for_post( $post_id ) );
-		$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
-		return 'wnrcg_flash_' . md5( $ip . '|' . $post_id . '|' . $scope );
-	}
-
 	/**
-	 * @param int                    $post_id Post ID.
-	 * @param string[]               $errors  Errors.
-	 * @param array<string, mixed> $values  Values keyed by field id.
-	 */
-	public static function set_flash( int $post_id, array $errors, array $values, string $scope = '' ): void {
-		set_transient(
-			self::flash_key( $post_id, $scope ),
-			array(
-				'errors' => $errors,
-				'values' => $values,
-			),
-			MINUTE_IN_SECONDS * 15
-		);
-	}
-
-	/**
-	 * Read and delete flash data for this visitor and post.
+	 * Placeholder shown instead of gated page/section content.
 	 *
-	 * @return array{errors: string[], values: array<string, mixed>}
+	 * @param int    $post_id Post ID.
+	 * @param string $display modal|page.
+	 * @param bool   $whole   Whole page (auto-opens in modal mode).
 	 */
-	private static function consume_flash( int $post_id, string $scope = '' ): array {
-		$defaults = array();
-		foreach ( WNRCG_Fields::all() as $field ) {
-			$id              = (string) $field['id'];
-			$defaults[ $id ] = $field['type'] === WNRCG_Fields::TYPE_CHECKBOX ? false : '';
-		}
+	public static function placeholder( int $post_id, string $display, bool $whole ): string {
+		$text = $whole
+			? __( 'This page is available after a short form.', 'wp-no-registration-content-gate' )
+			: __( 'This section is available after a short form.', 'wp-no-registration-content-gate' );
 
-		$flash = get_transient( self::flash_key( $post_id, $scope ) );
-		if ( ! is_array( $flash ) ) {
-			return array(
-				'errors' => array(),
-				'values' => $defaults,
+		if ( $display === WNRCG_Settings::DISPLAY_PAGE ) {
+			$url    = WNRCG_Frontend::form_url( '', (string) get_permalink( $post_id ), $post_id );
+			$button = sprintf( '<a class="wnrcg-button" href="%1$s">%2$s</a>', esc_url( $url ), esc_html__( 'Continue', 'wp-no-registration-content-gate' ) );
+		} else {
+			$button = sprintf(
+				'<button type="button" class="wnrcg-button wnrcg-open-gate" data-post-id="%1$d"%2$s>%3$s</button>',
+				$post_id,
+				$whole ? ' data-autoopen="1"' : '',
+				esc_html__( 'Continue', 'wp-no-registration-content-gate' )
 			);
 		}
 
-		delete_transient( self::flash_key( $post_id, $scope ) );
-
-		$errors = array();
-		if ( ! empty( $flash['errors'] ) && is_array( $flash['errors'] ) ) {
-			$errors = array_map( 'strval', $flash['errors'] );
-		}
-
-		$values = $defaults;
-		if ( ! empty( $flash['values'] ) && is_array( $flash['values'] ) ) {
-			$values = wp_parse_args( $flash['values'], $defaults );
-		}
-
-		return array(
-			'errors' => $errors,
-			'values' => $values,
-		);
+		return '<div class="wnrcg-placeholder"><p>' . esc_html( $text ) . '</p><p>' . $button . '</p></div>';
 	}
 }

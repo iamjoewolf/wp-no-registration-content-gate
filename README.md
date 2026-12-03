@@ -1,99 +1,98 @@
-# WP No-Registration Content Gate
+# WP No-Registration Content Gate (Download Gate)
 
-A lightweight WordPress plugin (for [Poems for the Wall](https://poemsforthewall.org)) that replaces login/registration gates with a frictionless entry form on protected pages.
+A WordPress plugin that leaves your pages open and shows a short “Why we ask” form when someone clicks a gated download (PDF, Word file and so on). After they submit it, the download starts. A cookie remembers them, so later downloads start straight away and are still counted.
 
-Visitors enter their name, job title, how they'll use the content, and email, plus an optional comms opt-in. The plugin creates or updates **one WordPress user per email** (no password or login needed), sets a signed persistent cookie, and reveals protected content. Existing users are preserved and recognised.
+Visitors are saved as WordPress users with a **no-capability `wnrcg_downloader` role**. They cannot log in, and they get **no new-user or password emails**. Their answers, consent and downloads are kept in user meta (`wnrcg_*`).
 
-### Unlock modes (Content Gate → Settings)
-
-| Mode | Use case |
-|------|----------|
-| **Site-wide** (default) | **Poems for the Wall:** one successful unlock opens every gated page. Same cookie everywhere. |
-| **Scoped** | **Generic sites:** content is grouped by **gate scope** (slug on each page/block). Unlock scope `pack-a` only opens content in that group. The same email unlocks additional scopes on the **same user record** — no duplicate accounts. |
-
-Scoped scopes are stored in user meta `wnrcg_unlocked_scopes`. Blocks support a **Gate scope** attribute; shortcode: `[wnrcg_gated scope="pack-a"]…[/wnrcg_gated]`.
+* Version: 2.2.3
+* Requires: WordPress 6.5+ (built and tested on 7.1.5), PHP 8.1+ (tested on 8.4)
+* Licence: GPL-2.0-or-later
 
 ## Install
 
-1. Copy this repository folder to `wp-content/plugins/wp-no-registration-content-gate/`.
-2. Activate **WP No-Registration Content Gate** in Plugins.
-3. Use **Content Gate** in the admin menu (dashboard, protected content list, settings).
-4. Restrict content like Ultimate Member — **entire page** or **part of a page**:
-   - **Entire page:** **Content gate** panel / meta box → **Restrict entire page**.
-   - **Section only:** insert the **Gated content** block (block editor), or `[wnrcg_gated]…[/wnrcg_gated]` in classic.
-   - Unlock uses the frictionless form + cookie (not UM login/registration).
+1. Plugins → Add New → Upload Plugin → choose `wp-no-registration-content-gate-2.2.3.zip` → Install → Activate.
+2. Go to **Download Gate → Settings** and check the form text, file extensions and cookie days.
+3. Go to **Download Gate → Form fields** to edit the field labels if you need to.
+4. Read **Download Gate → Help** for a short guide, or open Help from the plugin’s row on the Plugins screen.
 
-## Admin
+Activating the plugin creates the `wnrcg_downloader` role and a daily retention cron event. It changes no other settings.
 
-| Screen | Location |
-|--------|----------|
-| Dashboard | **Content Gate → Dashboard** — counts and setup steps |
-| Protected pages | **Content Gate → Protected content** — table of gated posts/pages |
-| Settings | **Content Gate → Settings** — form copy, cookie lifetime, display-name behaviour |
-| Per-page toggle | Page/post editor → **Content gate** panel (block) or meta box (classic) |
-| List tables | **Pages** / **Posts** → **Content gate** column and **Content gate** post state |
-| Users & export | **Users → All Users** — extra columns + **Export CSV (gate fields)** |
+If you are still on 2.0.0, install 2.1.0 or 2.2.0 first so existing visitor records are migrated, then update to 2.2.1. From 2.2.1 the plugin uses only the `wnrcg` prefix.
 
-## Test
+## How gating works
 
-1. **First visit (logged out, no cookie):** Open a protected page — you should see only the unlock form, not the poem in View Source.
-2. **Submit the form:** You should return to the same URL with content visible and a `wnrcg_unlocked_token` cookie (365 days, HttpOnly, SameSite=Lax, Secure on HTTPS).
-3. **Return visit:** Clear cookies or use a private window vs normal window to confirm bypass behaviour.
-4. **Logged-in WP user:** Any logged-in user bypasses the gate on protected pages.
-5. **Historic user:** Submit with an email that already exists in `wp_users` — login and password unchanged; Administrator/Editor roles are not downgraded.
-6. **CSV export:** Users → **Export CSV (gate fields)** — only users with unlock data (requires `list_users`).
-7. **Validation errors:** Submit with a required field empty — error list and repopulated values should both appear.
+| What you want to gate | How |
+|---|---|
+| Download links site-wide (default) | Any link **on this site** whose address ends in one of the configured extensions (default `pdf, doc, docx, odt, rtf, zip, epub`). Matching ignores case and ignores `?query` and `#fragment`. Other links (external sites, normal pages, `mailto:`) are left alone. |
+| One specific link, whatever its type | Give it the CSS class `wnrcg-download` (block editor: Advanced → Additional CSS class). Putting the class on a Button/File block wrapper also works. |
+| A set of links | `[wnrcg_download]…links…[/wnrcg_download]`. Every link inside is gated. |
+| Part of a page | **Gated content** block, or `[wnrcg_gated]…[/wnrcg_gated]`. |
+| A whole page | Editor sidebar → **Download gate** → “Gate the whole page” (off by default). |
+| Switch link gating off for one page | Editor sidebar → **Download gate** → turn off “Gate download links on this page”. |
+
+### Pop-up or separate page
+
+* The site-wide default is under **Settings → Show the form as**: *Pop-up (modal)* (the default) or *Separate page*.
+* You can override it per page (Download gate panel → “Show the form as”), per Gated content block (block sidebar), per shortcode (`[wnrcg_download display="page"]`, `[wnrcg_gated display="modal"]`), or per link (`data-wnrcg-display="page"`).
+* Separate-page mode uses a built-in page at `/?wnrcg_gate=1…` and needs no setup. To use your theme’s layout instead, create a page containing `[wnrcg_form]` and choose it under **Settings → Form page**.
+* Separate-page mode only redirects to files on this site. A gated link to another site always uses the pop-up.
+
+Logged-in users (admins, editors, members) are never gated. Test in a private window.
+
+## Admin screens (Download Gate menu, administrators only)
+
+* **Dashboard**: counts and a short how-to.
+* **Visitors**: search by name or email, filter by consent, sort by last download or count, pagination, and **Export CSV** of the filtered list. Click a name to see the full profile: consent and date, vocation history, intended-use history and download log.
+* **Form fields**: labels, help text and order. You can add custom questions. Name and email are always required. The consent box is always optional and unticked.
+* **Settings**: form text (“Why we ask” intro, editable), links and display, cookie days (default 365), username style for new visitor accounts (prefixed name by default, or numbered, or random), spam protection (honeypot on, rate limit 5 per 10 minutes, optional Cloudflare Turnstile), retention months (default 24), automatic purge (default off), privacy text, and “delete data on uninstall” (default **off**).
+* **Retention**: preview of download-only accounts with no recent activity for N months, then a confirmed purge. Accounts with any other role are never listed or deleted.
+* **Gated pages**: pages using the whole-page gate.
+* **Blocked attempts**: a reference log of form submissions that were blocked (honeypot, rate limit, Turnstile, or an invalid nonce). Times, reasons, page URLs, partially masked IP addresses and truncated browser strings are stored; names, email addresses and form answers are not. The Dashboard shows counts for today, 7 days and 30 days by reason. Logging is on by default; rows older than 30 days (configurable) are removed, and at most 1,000 rows are kept.
+* **Help**: how to gate links and pages, shortcodes, cookies, spam protection (including Turnstile setup), the blocked-attempts log, visitor data and username styles, uninstall and troubleshooting. There is also a Help link on the Settings screen and in the plugin’s row on the Plugins screen.
+
+## Data stored (user meta)
+
+`wnrcg_vocation`, `wnrcg_vocation_history`, `wnrcg_consent` (1/0), `wnrcg_consent_date`, `wnrcg_consent_text_version`, `wnrcg_download_count`, `wnrcg_last_download`, `wnrcg_downloads` (list of `{url, file, page, date, use_answer}`, last 500 kept), `wnrcg_intended_uses` (append-only list of `{value, date, file, page}`), `wnrcg_first_seen`, `wnrcg_last_seen`, `wnrcg_last_submitted_name`, `wnrcg_page_unlocks`, and `wnrcg_field_{id}` for custom questions. All dates are UTC.
+
+A returning visitor (same email, cookie cleared) is matched by email. Their counts go up and new answers are appended. Earlier answers are never overwritten. Existing accounts (members, editors) keep their role, login and password.
+
+New visitor accounts get a WordPress username in one of three styles (Settings → Username style). The default is a prefixed form of their name, such as `wnrcg-jane-smith`. If that username is already taken, `-2`, `-3` and so on are tried until one is free. Accents are transliterated (for example José becomes jose). If the name cannot be turned into a slug, the fallback is `wnrcg-visitor`, then `wnrcg-visitor-2`, and so on. Numbered style uses `wnrcg-visitor-000123`. Random style uses a string such as `wnrcg_xxxxxxxxxxxx`. The email address is never used in the username or the nicename. The display name remains the name they typed. Existing usernames are not changed.
+
+A small inline script in `wp_head` (not deferred) stops gated links being followed if someone clicks before `gate.js` has loaded. The click is queued and the pop-up opens once the main script is ready (or the download is replayed if the visitor already has the `wnrcg_known` cookie). Links inside the shortcode, and matching download links in content, are also marked with `data-wnrcg-gated="1"`.
+
+## Cookies
+
+* `wnrcg_unlocked_token`: HttpOnly, SameSite=Lax, Secure on HTTPS. HMAC-signed `user ID | expiry`. It never contains the email.
+* `wnrcg_known=1`: readable by JavaScript so the form can be skipped without a server round trip. It holds no personal data and grants nothing on its own.
+
+## Security and privacy
+
+* REST endpoints only (`/wp-json/wnrcg/v1/submit`, `/track`, `/nonce`). Each write needs a `wp_rest` nonce.
+* Spam protection: honeypot, per-IP rate limit, and optional Turnstile, which is skipped when no keys are set. Blocked submissions can be recorded in a reference log (on by default) that stores a partially masked IP address, never names or form answers.
+* Inputs are sanitised and output is escaped. Admin screens and CSV export check `manage_options` and a nonce. CSV cells are protected against formula injection.
+* Registered with WordPress’s personal data **exporter** and **eraser** (Tools → Export/Erase Personal Data). The eraser deletes download-only accounts. For other accounts it removes only this plugin’s data.
+* File URLs are not changed. A direct file link still works if someone guesses it.
+
+## Ultimate Member
+
+The plugin changes no UM settings, forms or redirects. Downloader accounts:
+
+* are created directly, not through UM registration
+* are blocked from logging in (this also covers the UM login form, which uses `wp_signon`)
+* are excluded from UM member directories (`um_prepare_user_query_args`)
+* get UM’s own per-user “hide in members” flag
+
+## Uninstall
+
+Deleting the plugin removes its options, the field set and the cron event. **Visitor accounts and their meta are kept** unless “Delete visitor data on uninstall” was ticked. If it was, download-only accounts are deleted, `wnrcg_*` meta is removed from every user, `_wnrcg_*` post meta is removed, the blocked-attempts log table is dropped, and the `wnrcg_downloader` role is removed.
 
 ## Caching
 
-Full-page caches must not serve one HTML body to both locked and unlocked visitors. By default the plugin sets **`DONOTCACHEPAGE`** on gated singular views when the visitor may see the unlock form (**Content Gate → Settings → Discourage page cache**). You can still:
+Link gating works with full-page caching: the form is decided in the browser, and the nonce refreshes itself if a cached page is old. After you update the plugin, purge the page cache so visitors receive the new head script and assets. Whole-page and section gates still need those URLs excluded from page caches.
 
-- Exclude protected URLs in your CDN/page cache, or
-- Use cache plugins that vary on cookie (rare), or
-- Override with the `wnrcg_gate_should_prevent_cache` filter (third argument: post ID).
+## Filters and actions
 
-Block themes: gated `core/post-content` is replaced via the `render_block` filter as well as `the_content`.
-
-## Filters
-
-- `wnrcg_protected_post_types` — post types that can be protected (default: `page`, `post`).
-- `wnrcg_update_display_name` — set true to overwrite `display_name` on unlock for existing users (default: false; name stored in `wnrcg_last_submitted_name`).
-- `wnrcg_gate_should_prevent_cache` — whether to define `DONOTCACHEPAGE` on gated singular views (default from settings).
-- `wnrcg_rate_limit_max_attempts` — unlock attempts per IP per window (default: 10).
-- `wnrcg_rate_limit_window` — rate limit window in seconds (default: 900).
-- `wnrcg_unlocked` — action after successful unlock: `($user_id, $post_id, $scope)`.
-
-## Form fields (admin)
-
-**Content Gate → Gate form fields** defines the unlock form. Field definitions live in `wp_options` (`wnrcg_form_fields`). Answers are stored in standard WordPress tables:
-
-| Storage | Table / column |
-|--------|----------------|
-| Email | `wp_users.user_email` |
-| Name | `wp_users.display_name` (or `wnrcg_last_submitted_name` meta) |
-| Marketing opt-in | `wp_usermeta.wnrcg_comms_opt_in` (`yes` / `no`) |
-| Custom questions | `wp_usermeta.wnrcg_{field_id}` |
-
-Built-in locked fields: **name**, **email**, **comms_opt_in**. Add custom questions (text, textarea, select) for your site — e.g. job title, “how will you use this content”, etc.
-
-## User meta (system)
-
-| Meta key | Purpose |
-|----------|---------|
-| `wnrcg_comms_opt_in` | Marketing opt-in |
-| `wnrcg_unlocked_at` | First unlock (ISO 8601) |
-| `wnrcg_last_unlocked_at` | Most recent unlock |
-| `wnrcg_last_submitted_name` | Name when display name not overwritten |
-| `wnrcg_*` | Custom field answers (per field ID) |
-
-## Tests
-
-With [PHPUnit](https://phpunit.de/) installed:
-
-```bash
-cd wp-no-registration-content-gate
-phpunit -c phpunit.xml.dist
-```
+`wnrcg_bypass_gate`, `wnrcg_link_gate_active`, `wnrcg_allowed_download_hosts`, `wnrcg_client_ip`, `wnrcg_update_display_name`, `wnrcg_protected_post_types`; actions `wnrcg_downloader_created`, `wnrcg_download_recorded`, `wnrcg_unlocked`.
 
 ## Licence
 

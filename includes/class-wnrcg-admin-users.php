@@ -1,6 +1,6 @@
 <?php
 /**
- * Users list columns and CSV export.
+ * Users list columns (Users → All Users).
  *
  * @package WNRCG
  */
@@ -19,8 +19,7 @@ class WNRCG_Admin_Users {
 	public static function init(): void {
 		add_filter( 'manage_users_columns', array( __CLASS__, 'add_columns' ) );
 		add_filter( 'manage_users_custom_column', array( __CLASS__, 'render_column' ), 10, 3 );
-		add_action( 'manage_users_extra_tablenav', array( __CLASS__, 'export_button' ) );
-		add_action( 'admin_init', array( __CLASS__, 'maybe_export_csv' ) );
+		add_filter( 'user_row_actions', array( __CLASS__, 'row_action' ), 10, 2 );
 	}
 
 	/**
@@ -55,87 +54,17 @@ class WNRCG_Admin_Users {
 		return $output;
 	}
 
-	public static function export_button( string $which ): void {
-		if ( $which !== 'top' || ! current_user_can( 'list_users' ) ) {
-			return;
+	/**
+	 * "Download history" link on Users → All Users.
+	 *
+	 * @param string[] $actions Actions.
+	 * @param WP_User  $user    User.
+	 * @return string[]
+	 */
+	public static function row_action( array $actions, $user ): array {
+		if ( $user instanceof WP_User && current_user_can( 'manage_options' ) && metadata_exists( 'user', (int) $user->ID, 'wnrcg_download_count' ) ) {
+			$actions['wnrcg'] = '<a href="' . esc_url( admin_url( 'admin.php?page=wnrcg-visitors&user=' . (int) $user->ID ) ) . '">' . esc_html__( 'Download history', 'wp-no-registration-content-gate' ) . '</a>';
 		}
-
-		$url = wp_nonce_url(
-			admin_url( 'users.php?wnrcg_export_csv=1' ),
-			'wnrcg_export_users',
-			'wnrcg_export_nonce'
-		);
-		?>
-		<div class="alignleft actions">
-			<a href="<?php echo esc_url( $url ); ?>" class="button">
-				<?php esc_html_e( 'Export CSV (gate fields)', 'wp-no-registration-content-gate' ); ?>
-			</a>
-		</div>
-		<?php
-	}
-
-	public static function maybe_export_csv(): void {
-		if ( ! isset( $_GET['wnrcg_export_csv'] ) || $_GET['wnrcg_export_csv'] !== '1' ) {
-			return;
-		}
-
-		if ( ! current_user_can( 'list_users' ) ) {
-			wp_die( esc_html__( 'You cannot export users.', 'wp-no-registration-content-gate' ), 403 );
-		}
-
-		if ( ! isset( $_GET['wnrcg_export_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['wnrcg_export_nonce'] ) ), 'wnrcg_export_users' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'wp-no-registration-content-gate' ), 403 );
-		}
-
-		$export_fields = WNRCG_Fields::export_columns();
-		$header        = array( 'ID', 'Role', 'Registered', 'Last Unlocked' );
-		foreach ( $export_fields as $field ) {
-			$header[] = (string) $field['label'];
-		}
-
-		$users = get_users(
-			array(
-				'fields'     => 'all',
-				'meta_query' => array(
-					array(
-						'key'     => 'wnrcg_unlocked_at',
-						'compare' => 'EXISTS',
-					),
-				),
-			)
-		);
-
-		nocache_headers();
-		header( 'Content-Type: text/csv; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename=wnrcg-users-' . gmdate( 'Y-m-d' ) . '.csv' );
-
-		$out = fopen( 'php://output', 'w' );
-		if ( $out === false ) {
-			exit;
-		}
-
-		fputcsv( $out, $header );
-
-		foreach ( $users as $user ) {
-			if ( ! $user instanceof WP_User ) {
-				continue;
-			}
-
-			$row = array(
-				(string) $user->ID,
-				implode( ', ', $user->roles ),
-				$user->user_registered,
-				(string) get_user_meta( $user->ID, 'wnrcg_last_unlocked_at', true ),
-			);
-
-			foreach ( $export_fields as $field ) {
-				$row[] = WNRCG_Fields::value_for_user( $user->ID, $field );
-			}
-
-			fputcsv( $out, $row );
-		}
-
-		fclose( $out );
-		exit;
+		return $actions;
 	}
 }

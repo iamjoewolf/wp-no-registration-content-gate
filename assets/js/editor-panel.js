@@ -4,9 +4,9 @@
 	}
 
 	var registerPlugin = wp.plugins.registerPlugin;
-	var PluginDocumentSettingPanel = wp.editPost.PluginDocumentSettingPanel;
+	var PluginDocumentSettingPanel = ( wp.editor && wp.editor.PluginDocumentSettingPanel ) || wp.editPost.PluginDocumentSettingPanel;
 	var ToggleControl = wp.components.ToggleControl;
-	var TextControl = wp.components.TextControl;
+	var SelectControl = wp.components.SelectControl;
 	var ExternalLink = wp.components.ExternalLink;
 	var useSelect = wp.data.useSelect;
 	var useDispatch = wp.data.useDispatch;
@@ -17,54 +17,56 @@
 		var postType = useSelect( function ( select ) {
 			return select( 'core/editor' ).getCurrentPostType();
 		}, [] );
+		var meta = useSelect( function ( select ) {
+			return select( 'core/editor' ).getEditedPostAttribute( 'meta' ) || {};
+		}, [] );
+		var editPost = useDispatch( 'core/editor' ).editPost;
 
 		if ( ! config.postTypes || config.postTypes.indexOf( postType ) === -1 ) {
 			return null;
 		}
 
-		var meta = useSelect( function ( select ) {
-			return select( 'core/editor' ).getEditedPostAttribute( 'meta' ) || {};
-		}, [] );
-
-		var editPost = useDispatch( 'core/editor' ).editPost;
-		var isProtected = meta[ config.metaKey ] === '1';
-		var scopedMode = config.unlockMode === 'scoped';
+		function set( key, value ) {
+			var patch = {};
+			patch[ key ] = value;
+			editPost( { meta: patch } );
+		}
 
 		return createElement(
 			PluginDocumentSettingPanel,
 			{
 				name: 'wnrcg-content-gate',
-				title: __( 'Content gate', 'wp-no-registration-content-gate' ),
+				title: __( 'Download gate', 'wp-no-registration-content-gate' ),
 				className: 'wnrcg-editor-panel',
 			},
 			createElement( ToggleControl, {
-				label: __( 'Require unlock form', 'wp-no-registration-content-gate' ),
-				help: __(
-					'Restrict the whole page (like Ultimate Member page restriction). For part of a page only, leave this off and insert the “Gated content” block around that section.',
-					'wp-no-registration-content-gate'
-				),
-				checked: isProtected,
+				label: __( 'Gate download links on this page', 'wp-no-registration-content-gate' ),
+				help: __( 'PDF, DOC and other download links show the form first. Turn off to leave this page’s links ungated.', 'wp-no-registration-content-gate' ),
+				checked: meta[ config.linkMetaKey ] !== '1',
 				onChange: function ( value ) {
-					var patch = {};
-					patch[ config.metaKey ] = value ? '1' : '0';
-					editPost( { meta: patch } );
+					set( config.linkMetaKey, value ? '0' : '1' );
 				},
 			} ),
-			scopedMode
-				? createElement( TextControl, {
-						label: __( 'Gate scope', 'wp-no-registration-content-gate' ),
-						help: __(
-							'Same scope on related pages shares one unlock. One email always maps to one WordPress user.',
-							'wp-no-registration-content-gate'
-						),
-						value: meta[ config.scopeMetaKey ] || '',
-						onChange: function ( value ) {
-							var patch = {};
-							patch[ config.scopeMetaKey ] = value;
-							editPost( { meta: patch } );
-						},
-				  } )
-				: null,
+			createElement( ToggleControl, {
+				label: __( 'Gate the whole page', 'wp-no-registration-content-gate' ),
+				help: __( 'Hide the page content until the form is completed. Off by default. For part of a page, use the “Gated content” block instead.', 'wp-no-registration-content-gate' ),
+				checked: meta[ config.metaKey ] === '1',
+				onChange: function ( value ) {
+					set( config.metaKey, value ? '1' : '0' );
+				},
+			} ),
+			createElement( SelectControl, {
+				label: __( 'Show the form as', 'wp-no-registration-content-gate' ),
+				value: meta[ config.displayMetaKey ] || '',
+				options: [
+					{ label: __( 'Site default', 'wp-no-registration-content-gate' ), value: '' },
+					{ label: __( 'Pop-up (modal)', 'wp-no-registration-content-gate' ), value: 'modal' },
+					{ label: __( 'Separate page', 'wp-no-registration-content-gate' ), value: 'page' },
+				],
+				onChange: function ( value ) {
+					set( config.displayMetaKey, value );
+				},
+			} ),
 			config.settingsUrl
 				? createElement(
 						'p',

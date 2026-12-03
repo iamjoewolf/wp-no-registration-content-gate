@@ -57,14 +57,18 @@ class WNRCG_Admin_Form_Fields {
 
 		$fields = WNRCG_Fields::all();
 
-		if ( isset( $_GET['updated'] ) ) {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Gate form fields saved.', 'wp-no-registration-content-gate' ) . '</p></div>';
-		}
 		?>
 		<div class="wrap wnrcg-admin-wrap">
-			<h1><?php esc_html_e( 'Gate form fields', 'wp-no-registration-content-gate' ); ?></h1>
+			<?php WNRCG_Admin::header( 'wnrcg-form-fields', __( 'Form fields', 'wp-no-registration-content-gate' ) ); ?>
+			<?php
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( isset( $_GET['updated'] ) ) {
+				echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Form fields saved.', 'wp-no-registration-content-gate' ) . '</p></div>';
+			}
+			?>
+			<div class="wnrcg-panel">
 			<p class="description">
-				<?php esc_html_e( 'Configure the unlock form. Answers are stored in WordPress users (wp_users) and user meta (wp_usermeta). Email is always required for matching returning visitors.', 'wp-no-registration-content-gate' ); ?>
+				<?php esc_html_e( 'Edit the labels, help text and order of the download form. Core fields (name, email, vocation, intended use, consent) cannot be removed; name and email are always required and the consent box is always optional and unticked. Answers are stored on the visitor’s WordPress user.', 'wp-no-registration-content-gate' ); ?>
 			</p>
 
 			<form method="post">
@@ -105,7 +109,7 @@ class WNRCG_Admin_Form_Fields {
 									<?php endif; ?>
 								</td>
 								<td>
-									<input type="text" class="regular-text" name="wnrcg_fields[<?php echo esc_attr( (string) $index ); ?>][label]" value="<?php echo esc_attr( (string) $field['label'] ); ?>" <?php disabled( $id === 'email' && $locked ); ?> />
+									<input type="text" class="regular-text" name="wnrcg_fields[<?php echo esc_attr( (string) $index ); ?>][label]" value="<?php echo esc_attr( (string) $field['label'] ); ?>" />
 								</td>
 								<td>
 									<?php if ( $locked ) : ?>
@@ -121,7 +125,7 @@ class WNRCG_Admin_Form_Fields {
 								</td>
 								<td>
 									<label>
-										<input type="checkbox" name="wnrcg_fields[<?php echo esc_attr( (string) $index ); ?>][required]" value="1" <?php checked( ! empty( $field['required'] ) ); ?> <?php disabled( $locked && in_array( $id, array( 'email', 'name' ), true ) ); ?> />
+										<input type="checkbox" name="wnrcg_fields[<?php echo esc_attr( (string) $index ); ?>][required]" value="1" <?php checked( ! empty( $field['required'] ) ); ?> <?php disabled( $locked && in_array( (string) $field['storage'], array( WNRCG_Fields::STORAGE_USER_EMAIL, WNRCG_Fields::STORAGE_DISPLAY_NAME, WNRCG_Fields::STORAGE_COMMS_OPT_IN ), true ) ); ?> />
 									</label>
 								</td>
 								<td>
@@ -147,13 +151,13 @@ class WNRCG_Admin_Form_Fields {
 					</tbody>
 				</table>
 
-				<h2><?php esc_html_e( 'Add custom question', 'wp-no-registration-content-gate' ); ?></h2>
+				<h2><?php esc_html_e( 'Add a custom question (optional)', 'wp-no-registration-content-gate' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
 						<th scope="row"><label for="wnrcg_new_id"><?php esc_html_e( 'Field ID', 'wp-no-registration-content-gate' ); ?></label></th>
 						<td>
 							<input name="wnrcg_fields[<?php echo esc_attr( (string) count( $fields ) ); ?>][id]" id="wnrcg_new_id" type="text" class="regular-text" placeholder="job_title" />
-							<p class="description"><?php esc_html_e( 'Lowercase letters, numbers, underscores. Stored as wp_usermeta wnrcg_{id}.', 'wp-no-registration-content-gate' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Lowercase letters, numbers, underscores. Stored as wp_usermeta wnrcg_field_{id}.', 'wp-no-registration-content-gate' ); ?></p>
 							<input type="hidden" name="wnrcg_fields[<?php echo esc_attr( (string) count( $fields ) ); ?>][storage]" value="meta" />
 							<input type="hidden" name="wnrcg_fields[<?php echo esc_attr( (string) count( $fields ) ); ?>][sort_order]" value="<?php echo esc_attr( (string) ( 50 + count( $fields ) ) ); ?>" />
 						</td>
@@ -195,6 +199,7 @@ class WNRCG_Admin_Form_Fields {
 
 				<?php submit_button( __( 'Save form fields', 'wp-no-registration-content-gate' ) ); ?>
 			</form>
+			</div>
 		</div>
 		<?php
 	}

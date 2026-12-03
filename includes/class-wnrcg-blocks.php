@@ -1,6 +1,6 @@
 <?php
 /**
- * Block and shortcode restrictions (partial content).
+ * Section gating: Gated content block and [wnrcg_gated] shortcode.
  *
  * @package WNRCG
  */
@@ -68,24 +68,13 @@ class WNRCG_Blocks {
 			return '';
 		}
 
-		$atts = shortcode_atts(
-			array(
-				'scope' => '',
-			),
-			is_array( $atts ) ? $atts : array(),
-			'wnrcg_gated'
-		);
-
-		$scope = (string) $atts['scope'];
-		if ( $scope === '' ) {
-			$scope = WNRCG_Scopes::default_scope();
-		}
-
-		if ( WNRCG_Content_Gate::access_granted( $post_id, $scope ) ) {
+		if ( WNRCG_Content_Gate::access_granted( $post_id ) ) {
 			return do_shortcode( (string) $content );
 		}
 
-		return WNRCG_Form::render_for_context( $post_id, 'shortcode', $scope );
+		$atts    = shortcode_atts( array( 'display' => '' ), is_array( $atts ) ? $atts : array(), 'wnrcg_gated' );
+		$display = WNRCG_Settings::display_for( $atts['display'] !== '' ? (string) $atts['display'] : WNRCG_Meta::display_override( $post_id ) );
+		return WNRCG_Form::placeholder( $post_id, $display, false );
 	}
 
 	/**

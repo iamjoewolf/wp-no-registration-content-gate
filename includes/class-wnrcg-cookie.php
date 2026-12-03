@@ -1,6 +1,11 @@
 <?php
 /**
- * Signed unlock cookie.
+ * Signed "already filled in the form" cookie.
+ *
+ * Two cookies are set:
+ * - wnrcg_unlocked_token: HttpOnly, HMAC-signed "user ID | expiry | mac". Never contains the email.
+ * - wnrcg_known: readable by JS, value "1" only, so the front end can skip the form without a round trip.
+ *   It carries no personal data and grants nothing on its own; the server always checks the signed token.
  *
  * @package WNRCG
  */
@@ -17,43 +22,58 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WNRCG_Cookie {
 
 	/**
-	 * Whether cookie expiry was slid this request.
-	 *
-	 * @var bool
-	 */
-	private static $slide_done = false;
-
-	/**
-	 * Cookie name.
+	 * Signed cookie name.
 	 */
 	public static function name(): string {
 		return WNRCG_COOKIE_NAME;
 	}
 
 	/**
-	 * Issue cookie for a user ID.
+	 * Issue cookies for a user ID.
 	 *
 	 * @param int $user_id User ID.
 	 */
 	public static function set_for_user( int $user_id ): void {
 		$expires = time() + ( DAY_IN_SECONDS * WNRCG_Settings::cookie_days() );
 		$token   = self::build_token( $user_id, $expires );
-		$path    = COOKIEPATH ? COOKIEPATH : '/';
 
+		self::send( self::name(), $token, $expires, true );
+		self::send( WNRCG_FLAG_COOKIE_NAME, '1', $expires, false );
+
+		$_COOKIE[ self::name() ] = $token;
+	}
+
+	/**
+	 * Remove both cookies.
+	 */
+	public static function clear(): void {
+		self::send( self::name(), '', time() - YEAR_IN_SECONDS, true );
+		self::send( WNRCG_FLAG_COOKIE_NAME, '', time() - YEAR_IN_SECONDS, false );
+		unset( $_COOKIE[ self::name() ] );
+	}
+
+	/**
+	 * @param string $name     Name.
+	 * @param string $value    Value.
+	 * @param int    $expires  Expiry timestamp.
+	 * @param bool   $httponly HttpOnly flag.
+	 */
+	private static function send( string $name, string $value, int $expires, bool $httponly ): void {
+		if ( headers_sent() ) {
+			return;
+		}
 		setcookie(
-			self::name(),
-			$token,
+			$name,
+			$value,
 			array(
 				'expires'  => $expires,
-				'path'     => $path,
-				'domain'   => COOKIE_DOMAIN,
+				'path'     => COOKIEPATH ? COOKIEPATH : '/',
+				'domain'   => COOKIE_DOMAIN ? COOKIE_DOMAIN : '',
 				'secure'   => is_ssl(),
-				'httponly' => true,
+				'httponly' => $httponly,
 				'samesite' => 'Lax',
 			)
 		);
-
-		$_COOKIE[ self::name() ] = $token;
 	}
 
 	/**
@@ -66,7 +86,7 @@ class WNRCG_Cookie {
 		$payload = $user_id . '|' . $expires;
 		$mac     = hash_hmac( 'sha256', $payload, wp_salt( 'auth' ) );
 
-		return $user_id . '|' . $expires . '|' . $mac;
+		return $payload . '|' . $mac;
 	}
 
 	/**
@@ -97,14 +117,6 @@ class WNRCG_Cookie {
 			return 0;
 		}
 
-		if (
-			! self::$slide_done
-			&& (bool) WNRCG_Settings::get( 'cookie_slide_refresh', true )
-		) {
-			self::$slide_done = true;
-			self::set_for_user( $user_id );
-		}
-
 		return $user_id;
 	}
 
@@ -119,11 +131,11 @@ class WNRCG_Cookie {
 	 * User ID from cookie, if valid.
 	 */
 	public static function current_user_id(): int {
-		if ( ! isset( $_COOKIE[ self::name() ] ) ) {
+		if ( ! isset( $_COOKIE[ self::name() ] ) || ! is_string( $_COOKIE[ self::name() ] ) ) {
 			return 0;
 		}
 
-		$raw = sanitize_text_field( wp_unslash( (string) $_COOKIE[ self::name() ] ) );
+		$raw = sanitize_text_field( wp_unslash( $_COOKIE[ self::name() ] ) );
 		if ( $raw === '' ) {
 			return 0;
 		}

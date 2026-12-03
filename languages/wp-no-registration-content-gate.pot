@@ -1,0 +1,1492 @@
+# Copyright (C) 2026 iamjoewolf
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-03T00:08:03+00:00\n"
+"Project-Id-Version: WP No-Registration Content Gate 2.2.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-no-registration-content-gate\n"
+"X-Domain: wp-no-registration-content-gate\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: wp-no-registration-content-gate.php:3
+msgid "WP No-Registration Content Gate"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wp-no-registration-content-gate.php:4
+msgid "https://github.com/iamjoewolf/wp-no-registration-content-gate"
+msgstr ""
+
+#. Description of the plugin
+#: wp-no-registration-content-gate.php:5
+msgid "Show a short form before gated downloads (modal or separate page), with optional page or section gating. Visitors are stored as no-capability users and are not sent registration emails."
+msgstr ""
+
+#. Author of the plugin
+#: wp-no-registration-content-gate.php:9
+msgid "iamjoewolf"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:62
+#: includes/class-wnrcg-admin.php:68
+#: includes/class-wnrcg-admin.php:87
+msgid "Form fields"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:66
+msgid "Form fields saved."
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:71
+msgid "Edit the labels, help text and order of the download form. Core fields (name, email, vocation, intended use, consent) cannot be removed; name and email are always required and the consent box is always optional and unticked. Answers are stored on the visitor’s WordPress user."
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:81
+msgid "Order"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:82
+#: includes/class-wnrcg-admin-form-fields.php:157
+msgid "Field ID"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:83
+#: includes/class-wnrcg-admin-form-fields.php:166
+msgid "Label"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:84
+#: includes/class-wnrcg-admin-form-fields.php:170
+#: includes/class-wnrcg-admin.php:299
+msgid "Type"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:85
+#: includes/class-wnrcg-admin-form-fields.php:180
+#: includes/class-wnrcg-admin-form-fields.php:181
+msgid "Required"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:86
+#: includes/class-wnrcg-admin-form-fields.php:184
+msgid "Help text"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:87
+msgid "Users list"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:88
+msgid "CSV"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:89
+#: includes/class-wnrcg-admin-form-fields.php:146
+msgid "Remove"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:108
+msgid "Core field"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:134
+msgid "Select options (one per line):"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:154
+msgid "Add a custom question (optional)"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:160
+msgid "Lowercase letters, numbers, underscores. Stored as wp_usermeta wnrcg_field_{id}."
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:188
+msgid "Select options"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:189
+msgid "One option per line"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:192
+msgid "Admin visibility"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:194
+msgid "Users list column"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:195
+msgid "Include in CSV export"
+msgstr ""
+
+#: includes/class-wnrcg-admin-form-fields.php:200
+msgid "Save form fields"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:51
+msgid "Prefixed name (e.g. wnrcg-jane-smith)"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:52
+msgid "Numbered (e.g. wnrcg-visitor-000123)"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:53
+msgid "Random (e.g. wnrcg_xxxxxxxxxxxx)"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:60
+#: includes/class-wnrcg-admin.php:45
+#: includes/class-wnrcg-admin.php:72
+#: includes/class-wnrcg-admin.php:91
+msgid "Help"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:62
+#: includes/class-wnrcg-admin-help.php:63
+msgid "On this page"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:65
+#: includes/class-wnrcg-admin-help.php:80
+msgid "Overview"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:66
+#: includes/class-wnrcg-admin-help.php:99
+msgid "How to gate content"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:67
+#: includes/class-wnrcg-admin-help.php:132
+msgid "Shortcode reference"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:68
+#: includes/class-wnrcg-admin-help.php:170
+msgid "Pop-up or separate page"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:69
+#: includes/class-wnrcg-admin-help.php:180
+#: includes/class-wnrcg-admin.php:474
+msgid "Spam protection"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:70
+#: includes/class-wnrcg-admin-help.php:231
+#: includes/class-wnrcg-admin.php:505
+msgid "Blocked-attempts log"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:71
+#: includes/class-wnrcg-admin-help.php:248
+msgid "Cookies and testing"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:72
+#: includes/class-wnrcg-admin-help.php:266
+msgid "Caching"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:73
+#: includes/class-wnrcg-admin-help.php:272
+msgid "Visitor data and privacy"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:74
+#: includes/class-wnrcg-admin-help.php:298
+msgid "Uninstall"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:75
+#: includes/class-wnrcg-admin-help.php:303
+msgid "Troubleshooting"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:81
+msgid "Pages stay open. When someone clicks a gated download, a short “Why we ask” form appears first. After they submit it, the download starts. A cookie remembers them, so later downloads start straight away and are still counted."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:82
+msgid "Visitors are saved as WordPress users with a no-capability wnrcg_downloader role. They cannot log in, and they are not sent new-user or password emails. Their answers, consent and download history are stored in user meta."
+msgstr ""
+
+#. translators: 1: current display mode, 2: whether site-wide link gating is on
+#: includes/class-wnrcg-admin-help.php:88
+#, php-format
+msgid "The form currently shows as a <strong>%1$s</strong>. Site-wide gating of matching download links is <strong>%2$s</strong>. You can change both under Settings."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:89
+msgid "separate page"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:89
+msgid "pop-up"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:90
+#: includes/class-wnrcg-admin-help.php:188
+#: includes/class-wnrcg-admin-help.php:209
+#: includes/class-wnrcg-admin-help.php:239
+#: includes/class-wnrcg-admin-help.php:290
+msgid "on"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:90
+#: includes/class-wnrcg-admin-help.php:188
+#: includes/class-wnrcg-admin-help.php:209
+#: includes/class-wnrcg-admin-help.php:239
+#: includes/class-wnrcg-admin-help.php:290
+msgid "off"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:101
+msgid "A single link"
+msgstr ""
+
+#. translators: %s: CSS class name
+#: includes/class-wnrcg-admin-help.php:106
+#, php-format
+msgid "Give the link the CSS class %s (in the block editor: select the block → Advanced → Additional CSS class). Putting the class on a Button or File block wrapper also works: any link inside that wrapper is gated, whatever its file type."
+msgstr ""
+
+#. translators: %s: extension list
+#: includes/class-wnrcg-admin-help.php:115
+#, php-format
+msgid "When “Gate download links” is on (the default), any link on this site whose address ends in one of the configured extensions is also gated automatically. The list is currently: %s. Matching ignores case and ignores query strings and #fragments. Links to other websites, ordinary pages and mailto: links are left alone unless you opt them in with the class or a shortcode."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:121
+msgid "A set of links"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:122
+msgid "Wrap them in <code>[wnrcg_download]…links…[/wnrcg_download]</code>. Every http(s) link inside is gated, including links to other sites. This is the usual approach for a links page."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:124
+msgid "Part of a page"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:125
+msgid "Use the <strong>Gated content</strong> block, or the shortcode <code>[wnrcg_gated]…[/wnrcg_gated]</code>. Visitors see a short placeholder and a Continue button instead of the enclosed content, until they have completed the form."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:127
+msgid "A whole page"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:128
+msgid "In the editor sidebar, open the Download gate panel and turn on “Gate the whole page” (off by default). The page content is replaced with a placeholder until the form is completed. You can also turn off “Gate download links on this page” from the same panel if this page should not intercept downloads."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:136
+msgid "Shortcode or attribute"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:137
+msgid "What it does"
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:143
+msgid "Gates every link inside, whatever its type."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:147
+msgid "Gates the enclosed content (the same idea as the Gated content block)."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:151
+msgid "Prints the form on a page of your own. Create that page, then choose it under Settings → Form page if you want separate-page mode to use your theme’s layout instead of the built-in form page."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:155
+msgid "Optional override on <code>[wnrcg_download]</code> or <code>[wnrcg_gated]</code> (and on the Gated content block sidebar). Example: <code>[wnrcg_download display=\"page\"]</code>."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:159
+msgid "Optional override on an individual link, or on a wrapper around links."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:163
+msgid "CSS class for a link or wrapper that should not be gated, even inside a gated group."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:172
+msgid "The site-wide default is under Settings → Show the form as: Pop-up (modal), which is the default, or Separate page."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:173
+msgid "You can override that per page (Download gate panel → “Show the form as”), per Gated content block, per shortcode, or per link with data-wnrcg-display."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:174
+msgid "Separate-page mode uses a built-in page at <code>/?wnrcg_gate=1</code> and needs no setup. To use your theme’s layout instead, add <code>[wnrcg_form]</code> to a published page and choose it under Settings → Form page."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:175
+msgid "Separate-page mode only redirects to files on this site. A gated link to another site always uses the pop-up."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:181
+msgid "Form submissions go to a REST endpoint and must include a valid WordPress REST nonce (wp_rest). The front-end refreshes that nonce if a cached page has gone stale."
+msgstr ""
+
+#. translators: %s: on or off
+#: includes/class-wnrcg-admin-help.php:187
+#, php-format
+msgid "Honeypot: a hidden field that only bots fill in. It is currently %s (on by default)."
+msgstr ""
+
+#. translators: 1: number of submissions, 2: number of minutes
+#: includes/class-wnrcg-admin-help.php:196
+#, php-format
+msgid "Rate limit: at most %1$s submissions per IP address every %2$s minutes (the default is 5 per 10 minutes). You can change both numbers under Settings."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:202
+msgid "Cloudflare Turnstile is optional and is only used when both the site key and the secret key are filled in under Settings. If either key is empty, the widget is not shown and not required."
+msgstr ""
+
+#. translators: %s: on or off
+#: includes/class-wnrcg-admin-help.php:208
+#, php-format
+msgid "Turnstile is currently %s on this site."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:213
+msgid "Set up Cloudflare Turnstile"
+msgstr ""
+
+#. translators: %s: Cloudflare Turnstile dashboard URL
+#: includes/class-wnrcg-admin-help.php:219
+#, php-format
+msgid "Open the Cloudflare Turnstile dashboard (%s) and sign in, or create a Cloudflare account if you do not have one."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:224
+msgid "Add a Turnstile widget for this website’s hostname and copy the site key and the secret key that Cloudflare gives you."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:225
+msgid "In Download Gate → Settings, paste the site key into “Cloudflare Turnstile site key” and the secret key into “Turnstile secret key”, then save."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:226
+msgid "Test the form in a private window. The Turnstile widget should appear on the form, and a submission should succeed when the widget is completed."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:232
+msgid "Download Gate → Blocked attempts is a reference log of form submissions that were blocked (honeypot, rate limit, Turnstile, or an invalid or missing nonce). It does not change how the form is protected. The Dashboard shows totals for today, the last 7 days and the last 30 days, broken down by reason."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:233
+msgid "Each row stores the time (UTC, shown in this site’s timezone), the reason, the page or referer URL, a partially masked IP address and a truncated browser string. Names, email addresses and form answers are never stored. IPv4 addresses have the last octet set to 0; IPv6 addresses have the last 80 bits set to 0. Only those masked IP addresses are stored."
+msgstr ""
+
+#. translators: 1: on or off, 2: number of days
+#: includes/class-wnrcg-admin-help.php:238
+#, php-format
+msgid "Logging is currently %1$s (on by default). Rows are kept for %2$s days (default 30), and at most the latest 1,000 rows are kept. Older rows are removed by the same daily cron event as visitor retention. You can turn the log off or change the number of days under Settings, and clear the log from the Blocked attempts screen."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:244
+msgid "If “Delete visitor data on uninstall” is ticked, the blocked-attempts log table is dropped when the plugin is deleted."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:250
+msgid "wnrcg_unlocked_token: an HttpOnly, SameSite=Lax cookie (Secure on HTTPS). It is an HMAC-signed user ID and expiry. It never contains the email address."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:251
+msgid "wnrcg_known=1: a cookie the browser can read, so the form can be skipped without a server round trip. It holds no personal data and grants nothing on its own."
+msgstr ""
+
+#. translators: %s: number of days
+#: includes/class-wnrcg-admin-help.php:256
+#, php-format
+msgid "Both cookies last for the number of days set under Settings → Remember visitors for (currently %s days, default 365)."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:262
+msgid "Logged-in users (administrators, editors, members and anyone else who is signed in) are never shown the gate. To test the form, use a private or incognito window while logged out."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:267
+msgid "Link gating is decided in the browser, so it works with full-page caching. An inline script in the page head intercepts gated clicks even if other scripts are deferred, and the REST nonce refreshes itself if a cached page is old."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:268
+msgid "After you update this plugin, purge the page cache (and any optimisation plugin cache) so visitors receive the new head script and assets. Whole-page and section gates still need those URLs excluded from page caches, because their placeholder is rendered on the server."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:273
+msgid "Download Gate → Visitors lists everyone who has used the form. You can search by name or email, filter by consent, sort by last download or count, and export the filtered list as CSV. Click a name to see consent and its date, vocation history, intended-use history and the download log."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:274
+msgid "Name and email are always required. The “happy to be contacted” box is always optional and left unticked. A returning visitor with the same email (even if the cookie was cleared) is matched by email; counts go up and new answers are appended. Earlier answers are not overwritten. Existing accounts such as members or editors keep their role, login and password."
+msgstr ""
+
+#. translators: %s: current username style label
+#: includes/class-wnrcg-admin-help.php:279
+#, php-format
+msgid "New visitor accounts get a WordPress username in the style set under Settings → Username style (currently %s). The default is a prefixed form of their name, such as wnrcg-jane-smith. If that username is already taken, -2, -3 and so on are tried until one is free. Accents are transliterated (for example José becomes jose). If the name cannot be turned into a slug, the fallback is wnrcg-visitor, then wnrcg-visitor-2, and so on. Numbered style uses wnrcg-visitor-000123. Random style uses a string such as wnrcg_xxxxxxxxxxxx. The email address is never used in the username or the nicename, so it does not appear in author slugs or similar public URLs. The display name remains the name they typed. Existing usernames are not changed."
+msgstr ""
+
+#. translators: 1: number of months, 2: whether auto-purge is on or off
+#: includes/class-wnrcg-admin-help.php:288
+#, php-format
+msgid "Retention is currently %1$s months. Automatic daily purge of expired download-only accounts is %2$s (off by default). The Retention screen lets you preview those accounts and purge them by hand, with a confirmation. Accounts that have any other role are never listed or deleted there."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:294
+msgid "The plugin is registered with WordPress’s personal data exporter and eraser (Tools → Export/Erase Personal Data). The eraser deletes download-only accounts. For other accounts it removes only this plugin’s data. Suggested privacy-policy wording is under Settings and also appears in Settings → Privacy → Policy guide."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:299
+msgid "Deleting the plugin removes its settings, the form field set and its cron events. Visitor accounts and their answers are kept, unless “Delete visitor data on uninstall” was ticked in Settings (off by default). If that box was ticked, download-only accounts are deleted, this plugin’s user meta is removed, gated-page post meta is removed, the blocked-attempts log table is dropped, and the downloader role is removed."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:305
+msgid "The form never appears while you are signed in. That is expected. Test in a private window, logged out."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:306
+msgid "A click goes through before the page has finished loading, with no pop-up. Purge the page cache after updating the plugin so the early click script in the page head is included. After a full load, the pop-up should appear as usual."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:307
+msgid "A link to another website is not gated. Only same-site files with a matching extension are gated automatically. To gate any other link, add the opt-in class or wrap it in [wnrcg_download]."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:308
+msgid "Someone can still open a PDF if they know the direct file address. The plugin does not change file URLs or hide the uploads folder."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:309
+msgid "Separate-page mode sent the visitor to the pop-up instead. That happens when the file is on another website; the separate page only redirects to files on this site."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:310
+msgid "Submissions are rejected as too many. Wait for the rate-limit window to pass, or raise the limit under Settings. The default is 5 submissions per IP every 10 minutes."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:311
+msgid "The Turnstile widget is missing. Both keys must be saved under Settings. If only one key is present, Turnstile stays off."
+msgstr ""
+
+#: includes/class-wnrcg-admin-help.php:312
+msgid "A custom form page is not used. The page must be published, contain [wnrcg_form], and be selected under Settings → Form page."
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:93
+#: includes/class-wnrcg-admin.php:67
+#: includes/class-wnrcg-admin.php:86
+#: includes/class-wnrcg-admin.php:220
+msgid "Blocked attempts"
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:96
+msgid "The blocked-attempts log has been cleared."
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:100
+msgid "This is a reference log of form submissions that were blocked. It does not change how the form is protected. Names, email addresses and form answers are never stored. IP addresses are stored only in a partially masked form. Times are stored in UTC and shown in this site’s timezone."
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:104
+#: includes/class-wnrcg-admin-spam-log.php:136
+msgid "Reason"
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:106
+msgid "All reasons"
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:113
+#: includes/class-wnrcg-admin-visitors.php:154
+msgid "Filter"
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:116
+msgid "Clear the whole blocked-attempts log? This cannot be undone."
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:119
+msgid "Clear log"
+msgstr ""
+
+#. translators: %s: number of rows
+#: includes/class-wnrcg-admin-spam-log.php:125
+#, php-format
+msgid "%s blocked attempt"
+msgid_plural "%s blocked attempts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wnrcg-admin-spam-log.php:130
+msgid "No blocked attempts in the log."
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:135
+msgid "Time"
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:137
+#: includes/class-wnrcg-privacy.php:113
+msgid "Page"
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:138
+msgid "IP (masked)"
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:139
+msgid "Browser"
+msgstr ""
+
+#: includes/class-wnrcg-admin-spam-log.php:195
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: includes/class-wnrcg-admin-users.php:66
+msgid "Download history"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:139
+#: includes/class-wnrcg-admin.php:66
+#: includes/class-wnrcg-admin.php:85
+#: includes/class-wnrcg-admin.php:193
+msgid "Visitors"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:144
+#: includes/class-wnrcg-admin-visitors.php:145
+msgid "Search name or email"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:146
+msgid "Consent"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:148
+msgid "Any consent"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:149
+#: includes/class-wnrcg-admin-visitors.php:280
+#: includes/class-wnrcg-admin.php:202
+#: includes/class-wnrcg-privacy.php:65
+msgid "Happy to be contacted"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:150
+msgid "Not to be contacted"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:155
+msgid "Export CSV"
+msgstr ""
+
+#. translators: %s: number of visitors
+#: includes/class-wnrcg-admin-visitors.php:161
+#, php-format
+msgid "%s visitor"
+msgid_plural "%s visitors"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wnrcg-admin-visitors.php:168
+#: includes/class-wnrcg-admin-visitors.php:265
+#: includes/class-wnrcg-admin-visitors.php:479
+#: includes/class-wnrcg-fields.php:71
+#: includes/class-wnrcg-privacy.php:62
+msgid "Name"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:169
+#: includes/class-wnrcg-admin-visitors.php:266
+#: includes/class-wnrcg-admin-visitors.php:480
+#: includes/class-wnrcg-privacy.php:63
+msgid "Email"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:170
+#: includes/class-wnrcg-admin-visitors.php:267
+#: includes/class-wnrcg-admin-visitors.php:295
+#: includes/class-wnrcg-fields.php:97
+#: includes/class-wnrcg-privacy.php:64
+#: includes/class-wnrcg-privacy.php:88
+msgid "Vocation / role"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:171
+msgid "Contact"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:172
+#: includes/class-wnrcg-admin-visitors.php:283
+#: includes/class-wnrcg-admin-visitors.php:482
+#: includes/class-wnrcg-privacy.php:108
+msgid "Downloads"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:173
+#: includes/class-wnrcg-admin-visitors.php:284
+#: includes/class-wnrcg-privacy.php:68
+msgid "Last download"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:178
+msgid "No visitors yet."
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:185
+msgid "Site account"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:223
+#: includes/class-wnrcg-fields.php:352
+#: includes/class-wnrcg-privacy.php:65
+msgid "Yes"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:224
+#: includes/class-wnrcg-fields.php:352
+#: includes/class-wnrcg-privacy.php:65
+msgid "No"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:250
+msgid "Visitor not found"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:251
+msgid "All visitors"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:263
+msgid "Profile"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:273
+msgid "Account type"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:273
+msgid "Download only (cannot log in)"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:274
+msgid "First seen"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:278
+msgid "Consent and activity"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:281
+#: includes/class-wnrcg-privacy.php:66
+msgid "Consent last changed"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:282
+msgid "Consent wording version"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:290
+msgid "What they said they would use this for"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:291
+#: includes/class-wnrcg-admin-visitors.php:295
+#: includes/class-wnrcg-admin-visitors.php:299
+#: includes/class-wnrcg-privacy.php:89
+#: includes/class-wnrcg-privacy.php:100
+#: includes/class-wnrcg-privacy.php:114
+msgid "Date"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:291
+#: includes/class-wnrcg-privacy.php:99
+msgid "Answer"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:291
+#: includes/class-wnrcg-admin-visitors.php:299
+#: includes/class-wnrcg-privacy.php:101
+#: includes/class-wnrcg-privacy.php:111
+msgid "File"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:294
+#: includes/class-wnrcg-privacy.php:85
+msgid "Vocation history"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:298
+msgid "Download log"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:299
+msgid "From page"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:299
+msgid "Use given"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:311
+msgid "Nothing recorded yet."
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:350
+msgid "You are not allowed to export visitors."
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:421
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:444
+#: includes/class-wnrcg-admin.php:70
+#: includes/class-wnrcg-admin.php:89
+msgid "Retention"
+msgstr ""
+
+#. translators: %d: number of accounts deleted
+#: includes/class-wnrcg-admin-visitors.php:450
+#, php-format
+msgid "%d visitor accounts deleted."
+msgstr ""
+
+#. translators: %d: months
+#: includes/class-wnrcg-admin-visitors.php:459
+#, php-format
+msgid "Download-only accounts with no download in the last %d months. Accounts with any other role (members, editors, administrators) are never listed or deleted."
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:466
+msgid "Automatic purge is ON: these accounts will also be deleted by the daily job."
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:467
+msgid "Automatic purge is off: nothing is deleted unless you confirm below."
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:473
+msgid "No accounts are past the retention period."
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:481
+msgid "Last activity"
+msgstr ""
+
+#: includes/class-wnrcg-admin-visitors.php:496
+msgid "I understand these accounts and their answers will be permanently deleted."
+msgstr ""
+
+#. translators: %d: count
+#: includes/class-wnrcg-admin-visitors.php:501
+#, php-format
+msgid "Delete %d accounts"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:43
+#: includes/class-wnrcg-admin.php:65
+#: includes/class-wnrcg-admin.php:84
+#: includes/class-wnrcg-admin.php:189
+msgid "Dashboard"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:44
+#: includes/class-wnrcg-admin.php:69
+#: includes/class-wnrcg-admin.php:88
+#: includes/class-wnrcg-admin.php:208
+#: includes/class-wnrcg-admin.php:344
+msgid "Settings"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:55
+#: includes/class-wnrcg-admin.php:56
+#: includes/class-wnrcg-admin.php:97
+#: includes/class-wnrcg-admin.php:100
+msgid "Download Gate"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:71
+#: includes/class-wnrcg-admin.php:90
+#: includes/class-wnrcg-admin.php:287
+msgid "Gated pages"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:195
+msgid "View visitors"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:198
+msgid "Downloads recorded"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:206
+msgid "Form shows as"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:207
+#: includes/class-wnrcg-meta.php:177
+#: assets/js/editor-panel.js:64
+#: blocks/gated-content/index.js:57
+msgid "Separate page"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:207
+msgid "Pop-up"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:214
+msgid "Today"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:215
+msgid "Last 7 days"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:216
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:221
+msgid "Reference counts of form submissions that were blocked. This log does not change how the form is protected."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:225
+msgid "Period"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:226
+msgid "Total"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:245
+msgid "View blocked attempts"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:249
+msgid "How gating works"
+msgstr ""
+
+#. translators: 1: extension list, 2: CSS class
+#: includes/class-wnrcg-admin.php:255
+#, php-format
+msgid "Download links ending in %1$s, and any link with the class %2$s, show the form first. The rest of the page stays open."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:261
+msgid "To gate a specific link or set of links whatever their type, wrap them in <code>[wnrcg_download]…[/wnrcg_download]</code> (add <code>display=\"page\"</code> or <code>display=\"modal\"</code> to override the default)."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:262
+msgid "To gate a whole page, edit it and turn on “Gate the whole page” in the Download gate panel. For part of a page, use the Gated content block or [wnrcg_gated]…[/wnrcg_gated]."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:263
+msgid "After the form, a cookie remembers the visitor so later downloads start straight away (and are still counted)."
+msgstr ""
+
+#. translators: %d: number of gated pages
+#: includes/class-wnrcg-admin.php:268
+#, php-format
+msgid "Whole-page gates in use: %d."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:289
+msgid "Whole pages gated with “Gate the whole page”. Download links are gated site-wide and are not listed here."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:293
+msgid "No whole pages are gated."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:298
+msgid "Title"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:300
+msgid "Status"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:301
+msgid "Actions"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:310
+msgid "(no title)"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:317
+msgid "Edit"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:319
+msgid "View"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:345
+msgid "Help: how gating, cookies, spam protection and privacy work"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:352
+msgid "Form text"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:355
+msgid "Form heading"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:359
+msgid "Intro heading"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:363
+msgid "Intro text (“Why we ask”)"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:380
+msgid "Button label"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:384
+msgid "Thank-you message"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:388
+msgid "Field labels"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:389
+msgid "Edit form fields and labels"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:395
+msgid "Download links and display"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:398
+msgid "Gate download links"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:399
+msgid "Show the form before matching download links on any page"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:402
+msgid "File extensions"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:405
+msgid "Comma-separated. Links on this site whose address ends in one of these are gated (case-insensitive, query strings ignored)."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:409
+msgid "Opt-in CSS class"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:412
+msgid "Any link with this class (or inside a block with this class) is gated whatever its file type."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:416
+#: includes/class-wnrcg-meta.php:173
+#: assets/js/editor-panel.js:59
+#: blocks/gated-content/index.js:52
+msgid "Show the form as"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:419
+msgid "Pop-up (modal) on the same page"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:420
+msgid "Separate page, then the download starts"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:422
+msgid "Site-wide default. Each page, block or [wnrcg_download display=\"…\"] shortcode can override it."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:426
+msgid "Form page"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:434
+msgid "Built-in (no page needed)"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:439
+msgid "Only used for “separate page” mode. Leave as built-in, or pick a page that contains the [wnrcg_form] shortcode to use your theme’s layout."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:446
+msgid "Returning visitors"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:449
+msgid "Remember visitors for (days)"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:453
+#: includes/class-wnrcg-admin.php:456
+msgid "Username style"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:457
+msgid "Prefixed name (default), e.g. wnrcg-jane-smith"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:458
+msgid "Numbered, e.g. wnrcg-visitor-000123"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:459
+msgid "Random, e.g. wnrcg_xxxxxxxxxxxx"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:461
+msgid "Only new visitor accounts are affected; existing usernames are not changed. The WordPress login is never based on the email address, so it does not appear in author slugs or similar public URLs. The display name remains the name the visitor entered. If a prefixed name is already taken, -2, -3 and so on are tried until one is free. The “wnrcg-” prefix shows that the account was created by this plugin."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:465
+msgid "Existing accounts"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:467
+msgid "Update the display name of existing (non-downloader) accounts when they use the form"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:477
+#: includes/class-wnrcg-spam-log.php:67
+msgid "Honeypot"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:478
+msgid "Add a hidden field that only bots fill in"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:481
+#: includes/class-wnrcg-spam-log.php:68
+msgid "Rate limit"
+msgstr ""
+
+#. translators: 1: count input, 2: minutes input
+#: includes/class-wnrcg-admin.php:486
+#, php-format
+msgid "%1$s submissions per IP address every %2$s minutes"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:487
+msgid "Submissions"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:488
+msgid "Minutes"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:494
+msgid "Cloudflare Turnstile site key"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:498
+msgid "Turnstile secret key"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:501
+msgid "Optional. Turnstile is only used when both keys are filled in."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:507
+msgid "Record blocked form submissions for reference (on by default)"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:508
+msgid "Stores the time, the reason, the page URL, a partially masked IP address and a truncated browser string. Names, email addresses and form answers are not stored."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:512
+msgid "Keep blocked-attempt rows for (days)"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:515
+msgid "Older rows are deleted automatically, and at most the latest 1,000 rows are kept."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:522
+msgid "Privacy and data"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:525
+msgid "Keep visitor data for (months)"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:528
+msgid "Counted from the visitor’s last download. Only download-only accounts are ever removed."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:532
+msgid "Automatic purge"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:534
+msgid "Delete expired download-only accounts automatically once a day"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:536
+msgid "Off by default. You can always preview and purge by hand on the Retention screen."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:541
+msgid "Privacy policy text"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:544
+msgid "Suggested wording for your privacy policy. It also appears in Settings → Privacy → Policy guide."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:548
+msgid "On uninstall"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:550
+msgid "Delete visitor data (download-only accounts and all form answers) when the plugin is deleted"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:551
+msgid "Off by default: settings are removed but visitors and their answers are kept."
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:557
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:615
+msgid "Gated page"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:626
+msgid "Gate"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:640
+msgid "Whole page"
+msgstr ""
+
+#: includes/class-wnrcg-admin.php:642
+msgid "Open"
+msgstr ""
+
+#: includes/class-wnrcg-blocks.php:42
+msgid "Content Gate"
+msgstr ""
+
+#: includes/class-wnrcg-fields.php:84
+msgid "Email address"
+msgstr ""
+
+#: includes/class-wnrcg-fields.php:110
+msgid "What will you use this for?"
+msgstr ""
+
+#: includes/class-wnrcg-fields.php:123
+msgid "I’m happy to be contacted from time to time"
+msgstr ""
+
+#. translators: %s: field label
+#: includes/class-wnrcg-fields.php:263
+#: includes/class-wnrcg-frontend.php:132
+#, php-format
+msgid "Please complete: %s"
+msgstr ""
+
+#. translators: %s: field label
+#: includes/class-wnrcg-fields.php:270
+#, php-format
+msgid "Please enter a valid email for: %s"
+msgstr ""
+
+#. translators: %s: field label
+#: includes/class-wnrcg-fields.php:277
+#, php-format
+msgid "Please choose a valid option for: %s"
+msgstr ""
+
+#: includes/class-wnrcg-fields.php:286
+msgid "A valid email address is required."
+msgstr ""
+
+#: includes/class-wnrcg-form.php:76
+msgid "Leave this field empty"
+msgstr ""
+
+#: includes/class-wnrcg-form.php:129
+msgid "(required)"
+msgstr ""
+
+#: includes/class-wnrcg-form.php:183
+msgid "This page is available after a short form."
+msgstr ""
+
+#: includes/class-wnrcg-form.php:184
+msgid "This section is available after a short form."
+msgstr ""
+
+#: includes/class-wnrcg-form.php:188
+#: includes/class-wnrcg-form.php:194
+msgid "Continue"
+msgstr ""
+
+#: includes/class-wnrcg-frontend.php:133
+#: includes/class-wnrcg-user-service.php:55
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/class-wnrcg-frontend.php:134
+#: includes/class-wnrcg-rest.php:184
+#: includes/class-wnrcg-user-service.php:107
+#: includes/class-wnrcg-user-service.php:160
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/class-wnrcg-frontend.php:135
+msgid "Sending…"
+msgstr ""
+
+#: includes/class-wnrcg-frontend.php:136
+#: includes/class-wnrcg-frontend.php:216
+msgid "Download now"
+msgstr ""
+
+#: includes/class-wnrcg-frontend.php:137
+#: includes/class-wnrcg-frontend.php:219
+msgid "Back to the page you were on"
+msgstr ""
+
+#: includes/class-wnrcg-frontend.php:138
+#: includes/class-wnrcg-frontend.php:185
+msgid "This download link is not valid."
+msgstr ""
+
+#: includes/class-wnrcg-frontend.php:159
+msgid "Close"
+msgstr ""
+
+#: includes/class-wnrcg-meta.php:139
+msgid "Content gate"
+msgstr ""
+
+#: includes/class-wnrcg-meta.php:163
+msgid "Don’t gate download links on this page"
+msgstr ""
+
+#: includes/class-wnrcg-meta.php:169
+msgid "Gate the whole page (hide content until the form is completed)"
+msgstr ""
+
+#: includes/class-wnrcg-meta.php:175
+#: assets/js/editor-panel.js:62
+msgid "Site default"
+msgstr ""
+
+#: includes/class-wnrcg-meta.php:176
+#: assets/js/editor-panel.js:63
+#: blocks/gated-content/index.js:56
+msgid "Pop-up (modal)"
+msgstr ""
+
+#: includes/class-wnrcg-meta.php:181
+msgid "Download links (PDF, DOC…) are gated automatically. To gate only part of a page use the Gated content block or [wnrcg_gated] shortcode."
+msgstr ""
+
+#: includes/class-wnrcg-meta.php:186
+msgid "View all protected content"
+msgstr ""
+
+#: includes/class-wnrcg-privacy.php:31
+#: includes/class-wnrcg-privacy.php:43
+#: includes/class-wnrcg-privacy.php:77
+#: includes/class-wnrcg-privacy.php:175
+msgid "Download form"
+msgstr ""
+
+#: includes/class-wnrcg-privacy.php:67
+msgid "Download count"
+msgstr ""
+
+#: includes/class-wnrcg-privacy.php:96
+msgid "What you said you would use this for"
+msgstr ""
+
+#: includes/class-wnrcg-privacy.php:112
+msgid "URL"
+msgstr ""
+
+#: includes/class-wnrcg-privacy.php:140
+msgid "Download-only account deleted."
+msgstr ""
+
+#: includes/class-wnrcg-rest.php:68
+msgid "Your session has expired. Please try again."
+msgstr ""
+
+#: includes/class-wnrcg-rest.php:152
+msgid "Your submission could not be accepted."
+msgstr ""
+
+#: includes/class-wnrcg-rest.php:157
+msgid "Too many attempts. Please wait a few minutes and try again."
+msgstr ""
+
+#: includes/class-wnrcg-rest.php:162
+msgid "Please complete the security check."
+msgstr ""
+
+#: includes/class-wnrcg-rest.php:170
+msgid "Please check the form."
+msgstr ""
+
+#: includes/class-wnrcg-role.php:58
+msgid "Downloader (no access)"
+msgstr ""
+
+#: includes/class-wnrcg-role.php:110
+msgid "This account cannot be used to log in."
+msgstr ""
+
+#: includes/class-wnrcg-settings.php:32
+msgid "We ask a few questions so we can understand who uses these downloads and how. We never sell, share or use your details for any commercial purpose. We’ll only contact you if you tick the box below, and you can ask us to delete your details at any time."
+msgstr ""
+
+#: includes/class-wnrcg-settings.php:39
+msgid "When you download a file we ask for your name, email address, your vocation or role and what you plan to use it for. We store these details, the date and the files you downloaded in our website’s user database so we understand who uses the resources. We do not sell or share your details or use them commercially. We only contact you if you ticked the consent box. A cookie remembers that you have filled in the form so you are not asked again. Details are deleted automatically after a period of inactivity, and you can ask us to export or delete them at any time."
+msgstr ""
+
+#: includes/class-wnrcg-settings.php:49
+msgid "Download this file"
+msgstr ""
+
+#: includes/class-wnrcg-settings.php:50
+msgid "Why we ask"
+msgstr ""
+
+#: includes/class-wnrcg-settings.php:52
+msgid "Download"
+msgstr ""
+
+#: includes/class-wnrcg-settings.php:53
+msgid "Thank you. Your download is starting."
+msgstr ""
+
+#: includes/class-wnrcg-spam-log.php:69
+msgid "Turnstile"
+msgstr ""
+
+#: includes/class-wnrcg-spam-log.php:70
+msgid "Invalid or missing nonce"
+msgstr ""
+
+#: includes/class-wnrcg-user-service.php:142
+msgid "Visitor"
+msgstr ""
+
+#: assets/js/editor-panel.js:39
+msgid "Download gate"
+msgstr ""
+
+#: assets/js/editor-panel.js:43
+msgid "Gate download links on this page"
+msgstr ""
+
+#: assets/js/editor-panel.js:44
+msgid "PDF, DOC and other download links show the form first. Turn off to leave this page’s links ungated."
+msgstr ""
+
+#: assets/js/editor-panel.js:51
+msgid "Gate the whole page"
+msgstr ""
+
+#: assets/js/editor-panel.js:52
+msgid "Hide the page content until the form is completed. Off by default. For part of a page, use the “Gated content” block instead."
+msgstr ""
+
+#: assets/js/editor-panel.js:74
+msgid "Gate settings"
+msgstr ""
+
+#: blocks/gated-content/index.js:22
+msgid "Add gated content inside this section…"
+msgstr ""
+
+#: blocks/gated-content/index.js:39
+msgid "Gated section"
+msgstr ""
+
+#: blocks/gated-content/index.js:41
+msgid "Admin label (optional)"
+msgstr ""
+
+#: blocks/gated-content/index.js:42
+msgid "Not shown on the front end. Helps identify sections in the editor."
+msgstr ""
+
+#: blocks/gated-content/index.js:55
+msgid "Page / site default"
+msgstr ""
+
+#: blocks/gated-content/index.js:68
+msgid "Gated — form required"
+msgstr ""
+
+#: blocks/gated-content/block.json
+msgctxt "block title"
+msgid "Gated content"
+msgstr ""
+
+#: blocks/gated-content/block.json
+msgctxt "block description"
+msgid "Gate this section: visitors see a short form (pop-up or separate page) before the content."
+msgstr ""
+
+#: blocks/gated-content/block.json
+msgctxt "block keyword"
+msgid "gate"
+msgstr ""
+
+#: blocks/gated-content/block.json
+msgctxt "block keyword"
+msgid "restrict"
+msgstr ""
+
+#: blocks/gated-content/block.json
+msgctxt "block keyword"
+msgid "private"
+msgstr ""
+
+#: blocks/gated-content/block.json
+msgctxt "block keyword"
+msgid "members"
+msgstr ""
+
+#: blocks/gated-content/block.json
+msgctxt "block keyword"
+msgid "unlock"
+msgstr ""

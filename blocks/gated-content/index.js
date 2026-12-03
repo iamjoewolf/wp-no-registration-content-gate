@@ -5,6 +5,7 @@
 	var InspectorControls = wp.blockEditor.InspectorControls;
 	var PanelBody = wp.components.PanelBody;
 	var TextControl = wp.components.TextControl;
+	var SelectControl = wp.components.SelectControl;
 	var createElement = wp.element.createElement;
 	var __ = wp.i18n.__;
 
@@ -46,13 +47,25 @@
 							onChange: function ( value ) {
 								props.setAttributes( { sectionTitle: value } );
 							},
+						} ),
+						createElement( SelectControl, {
+							label: __( 'Show the form as', 'wp-no-registration-content-gate' ),
+							value: props.attributes.display || '',
+							options: [
+								{ label: __( 'Page / site default', 'wp-no-registration-content-gate' ), value: '' },
+								{ label: __( 'Pop-up (modal)', 'wp-no-registration-content-gate' ), value: 'modal' },
+								{ label: __( 'Separate page', 'wp-no-registration-content-gate' ), value: 'page' },
+							],
+							onChange: function ( value ) {
+								props.setAttributes( { display: value } );
+							},
 						} )
 					)
 				),
 				createElement(
 					'div',
 					{ className: 'wnrcg-gated-content-editor__badge' },
-					__( 'Gated — unlock required', 'wp-no-registration-content-gate' )
+					__( 'Gated — form required', 'wp-no-registration-content-gate' )
 				),
 				createElement( 'div', innerBlocksProps )
 			);
